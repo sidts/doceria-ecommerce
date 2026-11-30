@@ -18,6 +18,8 @@ defmodule Doceria.Accounts.User do
     field :role, Ecto.Enum, values: @roles, default: :customer
     field :confirmed_at, :utc_datetime
 
+    has_many :payment_methods, Doceria.Payments.PaymentMethod
+
     timestamps(type: :utc_datetime)
   end
 
