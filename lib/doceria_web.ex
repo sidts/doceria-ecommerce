@@ -17,7 +17,7 @@ defmodule DoceriaWeb do
   those modules here.
   """
 
-  def static_paths, do: ~w(assets fonts images favicon.ico robots.txt)
+  def static_paths, do: ~w(assets fonts images robots.txt)
 
   def router do
     quote do
@@ -86,6 +86,7 @@ defmodule DoceriaWeb do
       import Phoenix.HTML
       # Core UI components
       import DoceriaWeb.CoreComponents
+      import DoceriaWeb.UIComponents
 
       # Common modules used in templates
       alias DoceriaWeb.Layouts
