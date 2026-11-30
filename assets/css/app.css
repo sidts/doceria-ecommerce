@@ -208,3 +208,15 @@
   background-color: currentColor;
   mask: var(--icone) center / contain no-repeat;
 }
+
+/* A logo é sempre em forno/canela e só pode ficar sobre polvilho ou kraft
+   claros. No tema escuro ela ganha uma faixa polvilho (valor claro fixo). */
+@utility logo-faixa {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="claro"]) & {
+      background-color: #fbf5ea;
+      border-radius: 999px;
+      padding: 0.25rem 0.875rem 0.25rem 0.25rem;
+    }
+  }
+}
