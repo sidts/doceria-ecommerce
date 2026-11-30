@@ -1,0 +1,30 @@
+name: Funcionalidade
+description: Nova funcionalidade ou melhoria
+labels: ["tipo: feature"]
+body:
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição
+      description: O que precisa ser feito e por quê.
+    validations:
+      required: true
+  - type: textarea
+    id: tarefas
+    attributes:
+      label: Tarefas
+      description: Lista do que entra nesta issue.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceite
+      description: Como saber que está pronto.
+  - type: textarea
+    id: notas
+    attributes:
+      label: Observações
+      description: Dependências, decisões pendentes, referências visuais.

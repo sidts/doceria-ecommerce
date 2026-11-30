@@ -1,0 +1,36 @@
+name: Bug
+description: Algo não funciona como deveria
+labels: ["tipo: bug"]
+body:
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu
+      description: Descreva o problema.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Comportamento esperado
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Navegador, dispositivo, local ou produção.
+  - type: textarea
+    id: evidencias
+    attributes:
+      label: Prints ou logs
