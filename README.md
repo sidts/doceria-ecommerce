@@ -1,12 +1,12 @@
 # Doceria E-commerce
 
-E-commerce para uma microempresa de venda de doces.
+E-commerce da **Sequilhos da Marília**, biscoitinhos de polvilho feitos à mão em Brasília.
 
 ## Stack
 
 - **Elixir 1.19** / **Erlang/OTP 28** + **Phoenix 1.8** (LiveView)
 - **PostgreSQL 17** (Ecto)
-- **Tailwind CSS v4** + **daisyUI** (tema próprio `doceria`)
+- **Tailwind CSS v4** + **daisyUI**, com os tokens do design system da marca (temas claro e escuro automático)
 - Gateway de pagamento com tokenização de cartão e Pix (a definir: Mercado Pago, Pagar.me ou Stripe)
 
 ## Rodando localmente
@@ -74,7 +74,7 @@ lib/
 └── doceria_web/             # camada web
     ├── components/
     │   ├── core_components.ex   # botão, inputs, flash, ícones (gerados pelo Phoenix)
-    │   ├── ui_components.ex     # card, card de produto, títulos, preço
+    │   ├── ui_components.ex     # componentes da marca: cartão de produto, etiqueta, recado...
     │   └── layouts.ex           # header, footer e layout das páginas
     ├── controllers/         # páginas estáticas (ex.: home)
     ├── store_info.ex        # dados públicos da loja (config :doceria, :store)
@@ -82,8 +82,8 @@ lib/
 priv/
 ├── repo/migrations/         # migrations do Ecto
 ├── repo/seeds.exs           # dados de exemplo
-└── static/images/           # logo e ilustrações
-assets/css/app.css           # tema, cores e tipografia
+└── static/images/marca/     # logos e ícones da marca (veja o README da pasta)
+assets/css/app.css           # tokens de cor, tipografia e escala do design system
 test/                        # espelha lib/; fixtures em test/support/fixtures
 ```
 
@@ -104,6 +104,7 @@ Contextos previstos: `Orders` (carrinho e pedidos, #15).
 - Valores em dinheiro são guardados **em centavos** (`price_cents`) e formatados com `<.price cents={...} />`.
 - URLs de produtos e categorias usam **slug**, gerado automaticamente a partir do nome.
 - Dados de contato da loja ficam em `config :doceria, :store` (`config/config.exs`).
+- **Visual**: siga o design system Sequilhos da Marília. Cores só pelos tokens com os nomes do manual (`bg-kraft`, `text-forno-suave`, `bg-goiabada`...), nunca hex soltos, porque eles trocam juntos no tema escuro. Tipografia: `titulo-xl` a `titulo-s` (Fraunces), `corpo-l`, `preco`, `legenda`, `rotulo` e `recado` (Caveat). Caixa alta só no `rotulo`.
 
 ## Contribuindo
 
