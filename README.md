@@ -9,6 +9,18 @@ E-commerce para uma microempresa de venda de doces.
 - **Tailwind CSS**
 - Gateway de pagamento com tokenização de cartão e Pix (a definir: Mercado Pago, Pagar.me ou Stripe)
 
+## Rodando localmente
+
+Pré-requisitos: Elixir e Erlang nas versões do `.tool-versions` (recomendado [asdf](https://asdf-vm.com/)) e Docker.
+
+```bash
+docker compose up -d   # sobe o PostgreSQL na porta 5432
+mix setup              # instala dependências, cria o banco e compila os assets
+mix phx.server         # http://localhost:4000
+```
+
+Antes de abrir um PR, rode `mix precommit` (compila sem warnings, formata, roda o Credo e os testes).
+
 ## Escopo
 
 ### Área pública
