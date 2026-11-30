@@ -11,6 +11,16 @@ config :doceria,
   ecto_repos: [Doceria.Repo],
   generators: [timestamp_type: :utc_datetime]
 
+# Dados públicos da loja exibidos no site (placeholders até termos os reais)
+config :doceria, :store,
+  name: "Doceria",
+  tagline: "Doces artesanais feitos com carinho",
+  whatsapp: "(11) 99999-0000",
+  email: "contato@doceria.com.br",
+  instagram: "doceria",
+  address: "Rua das Flores, 123 · São Paulo, SP",
+  opening_hours: "Ter a sáb, das 10h às 19h"
+
 # Configure the endpoint
 config :doceria, DoceriaWeb.Endpoint,
   url: [host: "localhost"],
