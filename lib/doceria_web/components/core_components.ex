@@ -93,34 +93,45 @@ defmodule DoceriaWeb.CoreComponents do
   ## Examples
 
       <.button>Send!</.button>
-      <.button phx-click="go" variant="primary">Send!</.button>
+      <.button phx-click="go" variant="leve">Send!</.button>
       <.button navigate={~p"/"}>Home</.button>
-      <.button variant="outline" size="lg">Ver todos</.button>
+      <.button variant="contorno" size="sm">Ver sabores</.button>
 
-  Variantes: `primary` (padrão, rosa), `dark` (cacau), `outline` e `ghost`.
+  Variantes do design system (botões em pílula, texto curto, sempre um verbo):
+
+    * `primario` (padrão): goiabada. Uma vez por tela ou por cartão.
+    * `contorno`: contorno cor de forno, para ações secundárias.
+    * `leve`: fundo kraft, para contato e ações de apoio.
+
+  Tamanhos: `md` (padrão, 44 px de altura mínima de toque) e `sm` (dentro de cartões).
   """
   attr :rest, :global,
     include: ~w(href navigate patch method download name value disabled target rel)
 
   attr :class, :any
-  attr :variant, :string, default: "primary", values: ~w(primary dark outline ghost)
-  attr :size, :string, default: "md", values: ~w(sm md lg)
+  attr :variant, :string, default: "primario", values: ~w(primario contorno leve)
+  attr :size, :string, default: "md", values: ~w(sm md)
   slot :inner_block, required: true
 
   def button(%{rest: rest} = assigns) do
     variants = %{
-      "primary" => "btn-primary",
-      "dark" => "btn-neutral",
-      "outline" => "btn-outline border-base-content/40 hover:bg-base-content hover:text-base-100",
-      "ghost" => "btn-ghost"
+      "primario" =>
+        "border-goiabada bg-goiabada text-on-goiabada hover:border-goiabada-forte hover:bg-goiabada-forte",
+      "contorno" => "border-forno bg-transparent text-forno hover:bg-kraft",
+      "leve" => "border-kraft bg-kraft text-forno hover:border-linha hover:bg-linha"
     }
 
-    sizes = %{"sm" => "btn-sm", "md" => "", "lg" => "btn-lg px-8"}
+    sizes = %{
+      "sm" => "min-h-9 px-4 py-2 text-sm",
+      "md" => "min-h-11 px-6 py-3 text-base"
+    }
 
     assigns =
       assign_new(assigns, :class, fn ->
         [
-          "btn rounded-full eyebrow shadow-none",
+          "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-2",
+          "font-extrabold leading-6 no-underline transition-colors",
+          "disabled:cursor-not-allowed disabled:opacity-45",
           Map.fetch!(variants, assigns.variant),
           Map.fetch!(sizes, assigns.size)
         ]

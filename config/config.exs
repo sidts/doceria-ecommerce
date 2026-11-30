@@ -11,15 +11,20 @@ config :doceria,
   ecto_repos: [Doceria.Repo],
   generators: [timestamp_type: :utc_datetime]
 
-# Dados públicos da loja exibidos no site (placeholders até termos os reais)
+# Dados públicos da loja exibidos no site.
+# ATENÇÃO: contato, Instagram, fornada e prazo são placeholders até termos os reais.
 config :doceria, :store,
-  name: "Doceria",
-  tagline: "Doces artesanais feitos com carinho",
-  whatsapp: "(11) 99999-0000",
-  email: "contato@doceria.com.br",
-  instagram: "doceria",
-  address: "Rua das Flores, 123 · São Paulo, SP",
-  opening_hours: "Ter a sáb, das 10h às 19h"
+  name: "Sequilhos da Marília",
+  tagline: "Biscoitinhos de polvilho feitos à mão em Brasília",
+  whatsapp: "(61) 99999-0000",
+  email: "contato@sequilhosdamarilia.com.br",
+  instagram: "sequilhosdamarilia",
+  city: "Brasília, DF",
+  # Status do topo: true mostra "Encomendas abertas"; false mostra a próxima fornada
+  orders_open: true,
+  next_batch: "sexta",
+  order_deadline: "Encomendas até quarta para a fornada de sexta",
+  payment_methods: ["Pix"]
 
 # Configure the endpoint
 config :doceria, DoceriaWeb.Endpoint,
