@@ -74,6 +74,42 @@ defmodule DoceriaWeb.UIComponents do
     """
   end
 
+  @illustrations ~w(brigadeiros bolos tortas doces-finos presentes)
+
+  @doc """
+  Card de produto com imagem, categoria, nome, preço e aviso de esgotado.
+  Espera o produto com a categoria pré-carregada.
+  """
+  attr :product, :map, required: true
+
+  def product_card(assigns) do
+    ~H"""
+    <a href={"/produtos/" <> @product.slug} class="group block">
+      <.card image={product_image(@product)} image_alt={@product.name} class="h-full">
+        <:title>
+          <span class="transition group-hover:text-base-content/70">{@product.name}</span>
+        </:title>
+        <p class="eyebrow text-[0.65rem] text-base-content/50">{@product.category.name}</p>
+        <:actions>
+          <.price cents={@product.price_cents} class="text-base" />
+          <span :if={@product.stock == 0} class="badge badge-ghost badge-sm">Esgotado</span>
+        </:actions>
+      </.card>
+    </a>
+    """
+  end
+
+  @doc """
+  Imagem do produto, ou a ilustração da categoria quando ele ainda não
+  tem foto.
+  """
+  def product_image(%{image_url: url}) when is_binary(url) and url != "", do: url
+  def product_image(%{category: category}), do: category_image(category)
+
+  @doc "Ilustração da categoria, com uma genérica para categorias novas."
+  def category_image(%{slug: slug}) when slug in @illustrations, do: "/images/doces/#{slug}.svg"
+  def category_image(_category), do: "/images/doces/doce.svg"
+
   @doc """
   Formata um valor em centavos como moeda brasileira.
 

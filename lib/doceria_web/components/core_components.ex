@@ -99,7 +99,9 @@ defmodule DoceriaWeb.CoreComponents do
 
   Variantes: `primary` (padrão, rosa), `dark` (cacau), `outline` e `ghost`.
   """
-  attr :rest, :global, include: ~w(href navigate patch method download name value disabled)
+  attr :rest, :global,
+    include: ~w(href navigate patch method download name value disabled target rel)
+
   attr :class, :any
   attr :variant, :string, default: "primary", values: ~w(primary dark outline ghost)
   attr :size, :string, default: "md", values: ~w(sm md lg)
