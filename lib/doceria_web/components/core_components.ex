@@ -95,18 +95,33 @@ defmodule DoceriaWeb.CoreComponents do
       <.button>Send!</.button>
       <.button phx-click="go" variant="primary">Send!</.button>
       <.button navigate={~p"/"}>Home</.button>
+      <.button variant="outline" size="lg">Ver todos</.button>
+
+  Variantes: `primary` (padrão, rosa), `dark` (cacau), `outline` e `ghost`.
   """
   attr :rest, :global, include: ~w(href navigate patch method download name value disabled)
   attr :class, :any
-  attr :variant, :string, values: ~w(primary)
+  attr :variant, :string, default: "primary", values: ~w(primary dark outline ghost)
+  attr :size, :string, default: "md", values: ~w(sm md lg)
   slot :inner_block, required: true
 
   def button(%{rest: rest} = assigns) do
-    variants = %{"primary" => "btn-primary", nil => "btn-primary btn-soft"}
+    variants = %{
+      "primary" => "btn-primary",
+      "dark" => "btn-neutral",
+      "outline" => "btn-outline border-base-content/40 hover:bg-base-content hover:text-base-100",
+      "ghost" => "btn-ghost"
+    }
+
+    sizes = %{"sm" => "btn-sm", "md" => "", "lg" => "btn-lg px-8"}
 
     assigns =
       assign_new(assigns, :class, fn ->
-        ["btn", Map.fetch!(variants, assigns[:variant])]
+        [
+          "btn rounded-full eyebrow shadow-none",
+          Map.fetch!(variants, assigns.variant),
+          Map.fetch!(sizes, assigns.size)
+        ]
       end)
 
     if rest[:href] || rest[:navigate] || rest[:patch] do

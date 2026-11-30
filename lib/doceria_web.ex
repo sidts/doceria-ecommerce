@@ -86,6 +86,7 @@ defmodule DoceriaWeb do
       import Phoenix.HTML
       # Core UI components
       import DoceriaWeb.CoreComponents
+      import DoceriaWeb.UIComponents
 
       # Common modules used in templates
       alias DoceriaWeb.Layouts
