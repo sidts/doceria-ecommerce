@@ -2,24 +2,112 @@
 
 E-commerce para uma microempresa de venda de doces.
 
-## Stack planejada
+## Stack
 
-- **Elixir** + **Phoenix** (LiveView)
-- **PostgreSQL** (Ecto)
-- **Tailwind CSS**
+- **Elixir 1.19** / **Erlang/OTP 28** + **Phoenix 1.8** (LiveView)
+- **PostgreSQL 17** (Ecto)
+- **Tailwind CSS v4** + **daisyUI** (tema próprio `doceria`)
 - Gateway de pagamento com tokenização de cartão e Pix (a definir: Mercado Pago, Pagar.me ou Stripe)
 
 ## Rodando localmente
 
-Pré-requisitos: Elixir e Erlang nas versões do `.tool-versions` (recomendado [asdf](https://asdf-vm.com/)) e Docker.
+### Pré-requisitos
+
+| Ferramenta | Versão | Observação |
+|---|---|---|
+| Erlang | 28.5 | definida no `.tool-versions` |
+| Elixir | 1.19.4 | definida no `.tool-versions` |
+| Docker + Docker Compose | qualquer recente | para o PostgreSQL |
+
+Com o [asdf](https://asdf-vm.com/), `asdf install` na raiz instala as versões certas. Se preferir um PostgreSQL instalado na máquina em vez do Docker, ele precisa aceitar o usuário `postgres` / senha `postgres` em `localhost:5432` (veja `config/dev.exs`).
+
+### Passo a passo
 
 ```bash
+git clone https://github.com/sidts/doceria-ecommerce.git
+cd doceria-ecommerce
+
 docker compose up -d   # sobe o PostgreSQL na porta 5432
-mix setup              # instala dependências, cria o banco e compila os assets
+mix setup              # dependências, banco (com seeds) e assets
 mix phx.server         # http://localhost:4000
 ```
 
-Antes de abrir um PR, rode `mix precommit` (compila sem warnings, formata, roda o Credo e os testes).
+Para rodar com um console interativo: `iex -S mix phx.server`.
+
+### Banco de dados
+
+```bash
+mix ecto.migrate                 # aplica migrations pendentes
+mix ecto.reset                   # apaga, recria e popula com os seeds
+mix run priv/repo/seeds.exs      # roda só os seeds (pode repetir sem duplicar)
+docker compose down              # para o PostgreSQL (os dados ficam no volume)
+docker compose down -v           # para e apaga os dados
+```
+
+### Variáveis de ambiente
+
+Em desenvolvimento e teste nenhuma variável é necessária. As usadas em produção estão documentadas em [`.env.example`](.env.example).
+
+## Testes e qualidade
+
+```bash
+mix test                          # roda todos os testes
+mix test test/doceria/catalog_test.exs:30   # um arquivo ou uma linha
+mix format                        # formata o código
+mix credo --strict                # análise estática
+mix precommit                     # tudo acima + compile sem warnings
+```
+
+**Rode `mix precommit` antes de abrir um PR.** O CI (GitHub Actions) roda as mesmas verificações em todo PR e em push na `main`.
+
+## Estrutura do projeto
+
+```
+lib/
+├── doceria/                 # regras de negócio (contextos)
+│   ├── accounts.ex          #   Accounts: usuários e papéis
+│   ├── accounts/user.ex
+│   ├── catalog.ex           #   Catalog: categorias e produtos
+│   ├── catalog/             #     category.ex, product.ex, slug.ex
+│   ├── payments/            #   Payments: cartões tokenizados
+│   └── repo.ex
+└── doceria_web/             # camada web
+    ├── components/
+    │   ├── core_components.ex   # botão, inputs, flash, ícones (gerados pelo Phoenix)
+    │   ├── ui_components.ex     # card, card de produto, títulos, preço
+    │   └── layouts.ex           # header, footer e layout das páginas
+    ├── controllers/         # páginas estáticas (ex.: home)
+    ├── store_info.ex        # dados públicos da loja (config :doceria, :store)
+    └── router.ex
+priv/
+├── repo/migrations/         # migrations do Ecto
+├── repo/seeds.exs           # dados de exemplo
+└── static/images/           # logo e ilustrações
+assets/css/app.css           # tema, cores e tipografia
+test/                        # espelha lib/; fixtures em test/support/fixtures
+```
+
+### Contextos
+
+O código de negócio fica em [contextos do Phoenix](https://hexdocs.pm/phoenix/contexts.html). A camada web chama **só as funções públicas do contexto** (ex.: `Catalog.list_featured_products/1`), nunca o `Repo` direto.
+
+| Contexto | Responsabilidade | Tabelas |
+|---|---|---|
+| `Doceria.Accounts` | usuários, papéis (`customer` / `admin`) e, a partir do #5, autenticação | `users` |
+| `Doceria.Catalog` | categorias, produtos, estoque e destaques | `categories`, `products` |
+| `Doceria.Payments` | cartões salvos (só o token do gateway) | `payment_methods` |
+
+Contextos previstos: `Orders` (carrinho e pedidos, #15).
+
+### Convenções
+
+- Valores em dinheiro são guardados **em centavos** (`price_cents`) e formatados com `<.price cents={...} />`.
+- URLs de produtos e categorias usam **slug**, gerado automaticamente a partir do nome.
+- Dados de contato da loja ficam em `config :doceria, :store` (`config/config.exs`).
+
+## Contribuindo
+
+Veja o [CONTRIBUTING.md](CONTRIBUTING.md): fluxo de branches, padrão de commits e de PRs.
 
 ## Escopo
 
