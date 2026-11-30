@@ -48,6 +48,14 @@ defmodule Doceria.CatalogTest do
       assert length(Catalog.list_featured_products(2)) == 2
     end
 
+    test "list_menu_products/0 mantém a ordem de cadastro e inclui esgotados" do
+      primeiro = product_fixture(%{name: "Tradicional"})
+      segundo = product_fixture(%{name: "Goiabinha", stock: 0})
+      product_fixture(%{name: "Inativo", active: false})
+
+      assert Enum.map(Catalog.list_menu_products(), & &1.id) == [primeiro.id, segundo.id]
+    end
+
     test "get_active_product_by_slug!/1 não encontra produto inativo" do
       product_fixture(%{name: "Escondido", active: false})
 
