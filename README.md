@@ -36,13 +36,13 @@ Sprints de 1 semana, de **15/12/2026** a **01/02/2027**. Cada sprint é um [mile
 
 | Sprint | Período | Entregas |
 |---|---|---|
-| 1 — Fundação | 15/12 a 21/12 | #1 Setup Phoenix · #2 CI · #4 Modelagem do banco · #3 Layout base |
+| 1 — Fundação | 15/12 a 21/12 | #1 Setup Phoenix · #2 CI · #4 Modelagem do banco · #3 Layout base · #21 Documentação inicial |
 | 2 — Autenticação e home | 22/12 a 28/12 | #5 Cadastro e login · #6 Página inicial |
 | 3 — Catálogo e acesso admin | 29/12 a 04/01 | #7 Catálogo de produtos · #10 Controle de acesso do admin |
 | 4 — Admin do catálogo e Minha Conta | 05/01 a 11/01 | #11 Gestão de produtos e categorias · #9 Minha Conta |
 | 5 — Pagamento e carrinho | 12/01 a 18/01 | #8 Método de pagamento · #15 Modelagem de carrinho e pedidos · #16 Carrinho |
 | 6 — Checkout e pedidos | 19/01 a 25/01 | #17 Checkout · #18 Histórico de pedidos · #19 Notificações por e-mail |
-| 7 — Admin de pedidos e deploy | 26/01 a 01/02 | #20 Gestão de pedidos · #12 Gestão de usuários · #13 Dashboard · #14 Deploy |
+| 7 — Admin de pedidos e deploy | 26/01 a 01/02 | #20 Gestão de pedidos · #12 Gestão de usuários · #13 Dashboard · #14 Deploy · #22 Documentação final |
 
 As sprints 2 e 3 caem nas semanas de Natal e Ano Novo e por isso têm menos itens.
 
