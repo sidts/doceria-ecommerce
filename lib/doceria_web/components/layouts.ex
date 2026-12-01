@@ -70,14 +70,25 @@ defmodule DoceriaWeb.Layouts do
     ~H"""
     <header class="sticky top-0 z-40 border-b border-linha bg-polvilho/95 backdrop-blur">
       <div class="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6 lg:px-8">
-        <a href="/" class="logo-faixa shrink-0" aria-label="Sequilhos da Marília, início">
+        <a href="/" class="shrink-0" aria-label="Sequilhos da Marília, início">
           <img
             src={~p"/images/marca/logo-horizontal.png"}
             alt="Sequilhos da Marília"
             width="1500"
             height="440"
-            class="h-auto w-[180px] sm:w-[220px]"
+            class="logo-claro h-auto w-[180px] sm:w-[220px]"
           />
+          <span class="logo-escuro items-center gap-2.5">
+            <img
+              src={~p"/images/marca/favicon-192.png"}
+              alt=""
+              width="192"
+              height="192"
+              class="size-12 sm:size-14"
+            />
+            <span class="sm:hidden"><.assinatura size="p" /></span>
+            <span class="hidden sm:block"><.assinatura /></span>
+          </span>
         </a>
 
         <nav class="hidden lg:block" aria-label="Principal">

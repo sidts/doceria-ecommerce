@@ -209,14 +209,23 @@
   mask: var(--icone) center / contain no-repeat;
 }
 
-/* A logo é sempre em forno/canela e só pode ficar sobre polvilho ou kraft
-   claros. No tema escuro ela ganha uma faixa polvilho (valor claro fixo). */
-@utility logo-faixa {
+/* Logo do topo: no tema claro usa o PNG original (logo-horizontal.png).
+   No tema escuro o nome do PNG (cor forno) sumiria no fundo, então entra a
+   versão "Assinatura" do design system: círculo da Marília + nome em texto,
+   que segue os tokens (nome em creme, "da Marília" em canela). */
+@utility logo-claro {
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="claro"]) & {
-      background-color: #fbf5ea;
-      border-radius: 999px;
-      padding: 0.25rem 0.875rem 0.25rem 0.25rem;
+      display: none;
+    }
+  }
+}
+
+@utility logo-escuro {
+  display: none;
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="claro"]) & {
+      display: flex;
     }
   }
 }
