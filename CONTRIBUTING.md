@@ -13,7 +13,21 @@
 3. Faça commits pequenos, separados por assunto (ex.: migration, contexto, tela, testes).
 4. Rode `mix precommit` e teste localmente.
 5. Abra o PR para a `main` usando o template. O CI precisa passar e **o PR precisa ser aprovado antes do merge**.
-6. Faça o merge com **squash** ou **merge commit** e apague a branch.
+6. Quem faz o merge é o mantenedor (`@sidts`), com **squash** ou **merge commit**, apagando a branch depois.
+
+### Proteção da `main`
+
+A `main` é protegida no GitHub:
+
+- **Não aceita push direto.** Toda mudança entra por pull request.
+- **Exige 1 aprovação do dono do código** (`.github/CODEOWNERS`, hoje `@sidts`). Uma aprovação perde a validade se chegarem commits novos depois dela.
+- **Exige o CI verde** (job `Lint e testes`), com a branch atualizada em relação à `main`.
+- **Exige todas as conversas de revisão resolvidas.**
+- **Não aceita force push nem exclusão** da `main`.
+
+O mantenedor, como administrador, pode mergear os próprios PRs sem aprovação, já que o GitHub não deixa ninguém aprovar o próprio PR.
+
+**Contribuição externa:** sem acesso de escrita, faça um **fork**, crie a branch no fork e abra o PR para a `main` deste repositório. No primeiro PR, o CI só roda depois que o mantenedor autorizar.
 
 ### Nome das branches
 
