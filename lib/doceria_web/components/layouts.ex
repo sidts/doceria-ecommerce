@@ -155,7 +155,7 @@ defmodule DoceriaWeb.Layouts do
           <ul class="space-y-2">
             <li>{StoreInfo.get(:order_deadline)}.</li>
             <li>
-              Pagamento: {Enum.join(StoreInfo.get(:payment_methods), " ou ")}.
+              Pagamento: {StoreInfo.payment_methods_text()}.
             </li>
             <li>Retirada ou entrega em {StoreInfo.get(:city)}.</li>
           </ul>

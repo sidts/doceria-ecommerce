@@ -17,4 +17,16 @@ defmodule DoceriaWeb.StoreInfo do
   end
 
   def instagram_url, do: "https://instagram.com/" <> get(:instagram)
+
+  @doc """
+  Formas de pagamento em texto corrido, como o manual pede:
+  `"Pix, cartão de crédito ou cartão de débito"`.
+  """
+  def payment_methods_text do
+    case get(:payment_methods) do
+      [] -> ""
+      [only] -> only
+      methods -> Enum.join(Enum.drop(methods, -1), ", ") <> " ou " <> List.last(methods)
+    end
+  end
 end

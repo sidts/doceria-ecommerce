@@ -12,7 +12,7 @@ defmodule DoceriaWeb.PageControllerTest do
     assert html =~ "Entrar"
     # rodapé com dados da loja
     assert html =~ "https://wa.me/5561999990000"
-    assert html =~ "Pagamento: Pix"
+    assert html =~ "Pagamento: Pix, cartão de crédito ou cartão de débito."
   end
 
   describe "cardápio na página inicial" do

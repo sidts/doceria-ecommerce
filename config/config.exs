@@ -24,7 +24,8 @@ config :doceria, :store,
   orders_open: true,
   next_batch: "sexta",
   order_deadline: "Encomendas até quarta para a fornada de sexta",
-  payment_methods: ["Pix"]
+  # Formas de pagamento exibidas no site, em texto (sem bandeiras), na ordem
+  payment_methods: ["Pix", "cartão de crédito", "cartão de débito"]
 
 # Configure the endpoint
 config :doceria, DoceriaWeb.Endpoint,
