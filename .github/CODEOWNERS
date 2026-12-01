@@ -1,0 +1,4 @@
+# Toda mudança precisa da revisão do dono do repositório.
+# Com a proteção da main ("Require review from Code Owners"), o PR só pode
+# ser mergeado depois da aprovação de quem estiver listado aqui.
+* @sidts
