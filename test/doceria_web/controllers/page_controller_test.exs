@@ -19,7 +19,7 @@ defmodule DoceriaWeb.PageControllerTest do
     test "mostra boas-vindas e seções", %{conn: conn} do
       html = conn |> get(~p"/") |> html_response(200)
 
-      assert html =~ "Biscoitinhos de polvilho que derretem na boca."
+      assert html =~ "Biscoitinhos de polvilho, feitos à mão."
       assert html =~ ~s(id="sabores")
       assert html =~ ~s(id="como-funciona")
       assert html =~ ~s(id="sobre")

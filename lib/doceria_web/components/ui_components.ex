@@ -96,7 +96,8 @@ defmodule DoceriaWeb.UIComponents do
       class="flex flex-col overflow-hidden rounded-l bg-polvilho-alto shadow-cartao"
     >
       <div class={[
-        "relative grid aspect-[16/10] place-items-center bg-kraft sm:aspect-[4/3]",
+        "relative grid aspect-[16/10] place-items-center sm:aspect-[4/3]",
+        if(@product.featured && !@esgotado?, do: "bg-goiabada-clara", else: "bg-kraft"),
         @esgotado? && "opacity-80 grayscale-[60%]"
       ]}>
         <img
@@ -106,7 +107,11 @@ defmodule DoceriaWeb.UIComponents do
           class="h-full w-full object-cover"
           loading="lazy"
         />
-        <.motivo_sequilho :if={!@product.image_url} class="w-3/5" />
+        <.motivo_sequilho
+          :if={!@product.image_url}
+          variant={if(@product.featured && !@esgotado?, do: "goiabada", else: "kraft")}
+          class="w-3/5"
+        />
 
         <.etiqueta :if={@esgotado?} variant="esgotado" class="absolute top-3 left-3">
           Essa fornada acabou
@@ -163,9 +168,24 @@ defmodule DoceriaWeb.UIComponents do
 
   @doc """
   Motivo gráfico da marca: sequilhos (círculo com as três marcas do garfo).
-  Substitui a foto enquanto o produto não tem uma.
+  Substitui a foto enquanto o produto não tem uma. A variante `goiabada` é
+  a do sabor "Queridinho", sobre fundo `goiabada-clara`.
   """
+  attr :variant, :string, default: "kraft", values: ~w(kraft goiabada)
   attr :class, :any, default: nil
+
+  def motivo_sequilho(%{variant: "goiabada"} = assigns) do
+    ~H"""
+    <svg viewBox="0 0 200 110" class={@class} aria-hidden="true">
+      <g stroke-width="3" stroke-linecap="round">
+        <circle cx="70" cy="55" r="34" fill="var(--polvilho-alto)" />
+        <path d="M58 41v28M70 37v36M82 41v28" stroke="var(--goiabada-clara)" />
+        <circle cx="135" cy="62" r="22" fill="var(--goiabada)" />
+        <path d="M127 52v20M135 49v26M143 52v20" stroke="var(--polvilho-alto)" />
+      </g>
+    </svg>
+    """
+  end
 
   def motivo_sequilho(assigns) do
     ~H"""

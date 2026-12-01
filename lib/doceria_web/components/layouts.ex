@@ -91,7 +91,7 @@ defmodule DoceriaWeb.Layouts do
         </nav>
 
         <div class="flex items-center gap-4">
-          <div class="hidden sm:block"><.status_etiqueta /></div>
+          <.status_etiqueta />
           <a
             href={@account_href}
             class="hidden font-bold text-forno-suave transition hover:text-forno md:inline"
@@ -118,7 +118,8 @@ defmodule DoceriaWeb.Layouts do
   def status_etiqueta(assigns) do
     ~H"""
     <.etiqueta :if={StoreInfo.get(:orders_open)} variant="erva" class={@class}>
-      Encomendas abertas
+      <span class="sm:hidden">Abertas</span>
+      <span class="hidden sm:inline">Encomendas abertas</span>
     </.etiqueta>
     <.etiqueta :if={!StoreInfo.get(:orders_open)} class={@class}>
       Próxima fornada: {StoreInfo.get(:next_batch)}

@@ -1,19 +1,16 @@
 <Layouts.app flash={@flash}>
   <%!-- Boas-vindas: curta, para o primeiro sabor aparecer na primeira tela do celular --%>
-  <section class="mx-auto max-w-3xl px-4 pt-6 pb-8 text-center sm:px-6 sm:pt-16 sm:pb-12">
-    <%!-- No celular a etiqueta de status não cabe ao lado do logo e vem para cá --%>
-    <div class="mb-4 sm:hidden"><Layouts.status_etiqueta /></div>
-    <p class="rotulo text-forno-suave">Feito à mão, em fornadas pequenas</p>
-    <h1 class="titulo-xl mt-3">Biscoitinhos de polvilho que derretem na boca.</h1>
+  <section class="mx-auto max-w-3xl px-4 pt-8 pb-6 text-center sm:px-6 sm:pt-16 sm:pb-12">
+    <h1 class="titulo-xl">Biscoitinhos de polvilho, feitos à mão.</h1>
     <p class="corpo-l mx-auto mt-4 max-w-xl text-forno-suave">
-      Asso tudo na minha cozinha, aqui em Brasília. Escolha o sabor e me chama para encomendar.
+      Asso em fornadas pequenas aqui em Brasília. Escolha seu sabor e encomende.
     </p>
     <p class="recado mt-2 text-goiabada">— Marília</p>
   </section>
 
   <%!-- Sabores --%>
   <section id="sabores" class="mx-auto max-w-6xl scroll-mt-24 px-4 pb-12 sm:px-6 lg:px-8">
-    <h2 class="sr-only">Sabores</h2>
+    <h2 class="titulo-l mb-6 text-center sm:mb-8">Sabores</h2>
     <div
       :if={@products != []}
       class="mx-auto grid max-w-sm gap-6 sm:max-w-none sm:grid-cols-2 lg:grid-cols-3"
@@ -27,7 +24,7 @@
 
   <%!-- Como funciona --%>
   <section id="como-funciona" class="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 lg:px-8">
-    <.section_heading eyebrow="Como funciona">Encomendar é simples</.section_heading>
+    <h2 class="titulo-l text-center">Como funciona</h2>
 
     <ol class="mt-8 grid gap-6 rounded-l bg-kraft p-6 text-center sm:grid-cols-3 sm:p-8">
       <li
