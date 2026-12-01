@@ -23,79 +23,29 @@ upsert_product = fn category, attrs ->
     |> Repo.insert!()
 end
 
+# Sabores do cardápio, na ordem em que aparecem no site (Tradicional,
+# Goiabinha, depois os novos). Preço do pote de 200 g.
+# ATENÇÃO: preços e estoque são de exemplo (base R$ 90,00/kg); confirme antes de publicar.
 catalog = %{
-  "Brigadeiros" => [
+  "Sequilhos" => [
     %{
-      name: "Brigadeiro tradicional",
-      description: "Chocolate belga 50% cacau, finalizado com granulado.",
-      price_cents: 450,
-      stock: 120,
+      name: "Tradicional",
+      description: "O sequilho de polvilho que começou tudo. Derrete na boca.",
+      price_cents: 1800,
+      stock: 30,
       featured: true
     },
     %{
-      name: "Brigadeiro de pistache",
-      description: "Pistache siciliano com pedacinhos crocantes.",
-      price_cents: 650,
-      stock: 60,
-      featured: true
-    },
-    %{
-      name: "Beijinho",
-      description: "Coco fresco ralado e cravo.",
-      price_cents: 450,
-      stock: 80
-    }
-  ],
-  "Bolos" => [
-    %{
-      name: "Bolo de cenoura com cobertura",
-      description: "Massa fofinha com calda de chocolate. Serve 10 pessoas.",
-      price_cents: 6500,
-      stock: 5,
-      featured: true
-    },
-    %{
-      name: "Bolo de fubá com goiabada",
-      description: "Receita de vó, com pedaços de goiabada cascão.",
-      price_cents: 5500,
-      stock: 4
-    }
-  ],
-  "Tortas" => [
-    %{
-      name: "Torta de limão",
-      description: "Base crocante, creme de limão siciliano e merengue maçaricado.",
-      price_cents: 8900,
-      stock: 3,
-      featured: true
-    },
-    %{
-      name: "Torta holandesa",
-      description: "Creme de baunilha, biscoito e ganache de chocolate meio amargo.",
-      price_cents: 9900,
-      stock: 2
-    }
-  ],
-  "Doces finos" => [
-    %{
-      name: "Camafeu de nozes",
-      description: "Nozes, fondant e meia noz por cima. Caixa com 6 unidades.",
-      price_cents: 4200,
-      stock: 15
-    },
-    %{
-      name: "Trufa de maracujá",
-      description: "Ganache de chocolate branco com maracujá.",
-      price_cents: 700,
+      name: "Goiabinha",
+      description: "Sequilho recheado com goiabada. Volta na próxima fornada.",
+      price_cents: 1800,
       stock: 0
-    }
-  ],
-  "Presentes" => [
+    },
     %{
-      name: "Caixa presente com 12 doces",
-      description: "Seleção sortida da casa em caixa de presente com laço.",
-      price_cents: 7800,
-      stock: 10
+      name: "Chocolate Branco com Avelã",
+      description: "Polvilho, chocolate branco e pedacinhos de avelã tostada.",
+      price_cents: 1800,
+      stock: 20
     }
   ]
 }

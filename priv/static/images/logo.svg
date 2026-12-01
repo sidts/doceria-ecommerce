@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <!-- Cupcake: cobertura rosa, cereja e forminha listrada -->
-  <circle cx="32" cy="12" r="5" fill="#d97a8a"/>
-  <path d="M32 7c1-3 3-4 5-4" stroke="#5a413a" stroke-width="2" stroke-linecap="round"/>
-  <path d="M12 34c-4-1-5-7-1-10 0-6 6-9 11-7 2-5 8-7 12-4 4-3 11-1 12 4 5-1 9 4 7 9 4 3 2 9-2 9z" fill="#e9b7c1"/>
-  <path d="M18 24c3 2 6 2 9 0M33 22c3 2 6 2 9 0" stroke="#fffaf6" stroke-width="2" stroke-linecap="round"/>
-  <path d="M13 36h38l-5 22H18z" fill="#f5dfa0"/>
-  <path d="M23 36l2 22M32 36v22M41 36l-2 22" stroke="#e3c27a" stroke-width="2"/>
-</svg>

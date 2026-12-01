@@ -14,22 +14,40 @@ defmodule DoceriaWeb.UIComponentsTest do
     end
   end
 
-  test "card renderiza título, conteúdo e ações" do
+  test "etiqueta de disponibilidade tem bolinha e texto" do
     assigns = %{}
 
     html =
       rendered_to_string(~H"""
-      <UIComponents.card image="/images/x.svg" image_alt="Bolo">
-        <:title>Bolo de cenoura</:title>
-        Massa fofinha
-        <:actions>Comprar</:actions>
-      </UIComponents.card>
+      <UIComponents.etiqueta variant="erva">Encomendas abertas</UIComponents.etiqueta>
       """)
 
-    assert html =~ "Bolo de cenoura"
-    assert html =~ "Massa fofinha"
-    assert html =~ ~s(alt="Bolo")
-    assert html =~ "Comprar"
+    assert html =~ "Encomendas abertas"
+    assert html =~ "bg-erva-clara"
+    assert html =~ ~s(aria-hidden="true")
+  end
+
+  test "recado mostra texto e assinatura" do
+    assigns = %{}
+
+    html =
+      rendered_to_string(~H"""
+      <UIComponents.recado assinatura="— Marília">feito com carinho</UIComponents.recado>
+      """)
+
+    assert html =~ "feito com carinho"
+    assert html =~ "— Marília"
+  end
+
+  test "icone_marca aponta para o SVG da marca" do
+    assigns = %{}
+
+    html =
+      rendered_to_string(~H"""
+      <UIComponents.icone_marca name="sacola" />
+      """)
+
+    assert html =~ "/images/marca/icones/sacola.svg"
   end
 
   test "section_heading mostra rótulo e subtítulo opcionais" do
@@ -37,13 +55,13 @@ defmodule DoceriaWeb.UIComponentsTest do
 
     html =
       rendered_to_string(~H"""
-      <UIComponents.section_heading eyebrow="Novidades" subtitle="Feitos hoje">
-        Destaques
+      <UIComponents.section_heading eyebrow="Cardápio" subtitle="Fornada de sexta">
+        Sabores
       </UIComponents.section_heading>
       """)
 
-    assert html =~ "Novidades"
-    assert html =~ "Destaques"
-    assert html =~ "Feitos hoje"
+    assert html =~ "Cardápio"
+    assert html =~ "Sabores"
+    assert html =~ "Fornada de sexta"
   end
 end

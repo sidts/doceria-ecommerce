@@ -3,69 +3,73 @@ defmodule DoceriaWeb.PageControllerTest do
 
   import Doceria.CatalogFixtures
 
-  test "GET / renderiza o layout da loja", %{conn: conn} do
+  test "GET / renderiza o layout da marca", %{conn: conn} do
     html = conn |> get(~p"/") |> html_response(200)
 
     assert html =~ ~s(lang="pt-BR")
-    assert html =~ ~s(data-theme="doceria")
-    # header
+    assert html =~ "/images/marca/logo-horizontal.png"
+    assert html =~ "Encomendas abertas"
     assert html =~ "Entrar"
-    assert html =~ ~s(aria-label="Carrinho, 0 itens")
-    # footer com dados da loja
-    assert html =~ "contato@doceria.com.br"
-    assert html =~ "https://wa.me/5511999990000"
+    # rodapé com dados da loja
+    assert html =~ "https://wa.me/5561999990000"
+    assert html =~ "Pagamento: Pix, cartão de crédito ou cartão de débito."
   end
 
-  describe "página inicial" do
-    test "mostra hero, seções e contato", %{conn: conn} do
+  describe "cardápio na página inicial" do
+    test "mostra boas-vindas e seções", %{conn: conn} do
       html = conn |> get(~p"/") |> html_response(200)
 
-      assert html =~ "Uma pausa doce no"
-      assert html =~ ~s(id="destaques")
+      assert html =~ "Biscoitinhos de polvilho, feitos à mão."
+      assert html =~ ~s(id="sabores")
+      assert html =~ ~s(id="como-funciona")
       assert html =~ ~s(id="sobre")
-      assert html =~ "Como encomendar"
-      assert html =~ "Encomendas especiais e festas"
     end
 
-    test "lista apenas produtos ativos em destaque", %{conn: conn} do
-      category = category_fixture(%{name: "Brigadeiros"})
+    test "lista os sabores ativos na ordem de cadastro", %{conn: conn} do
+      category = category_fixture(%{name: "Sequilhos"})
 
       product_fixture(%{
-        name: "Brigadeiro de pistache",
-        price_cents: 650,
+        name: "Tradicional",
+        price_cents: 1800,
         featured: true,
         category_id: category.id
       })
 
-      product_fixture(%{name: "Beijinho", category_id: category.id})
-      product_fixture(%{name: "Fora de linha", featured: true, active: false})
+      product_fixture(%{name: "Goiabinha", category_id: category.id})
+      product_fixture(%{name: "Fora de linha", active: false, category_id: category.id})
 
       html = conn |> get(~p"/") |> html_response(200)
 
-      assert html =~ "Brigadeiro de pistache"
-      assert html =~ "R$ 6,50"
-      assert html =~ "/images/doces/brigadeiros.svg"
-      refute html =~ "Beijinho"
+      assert html =~ "R$ 18,00"
+      assert html =~ "Queridinho"
       refute html =~ "Fora de linha"
+
+      {tradicional, _} = :binary.match(html, "produto-tradicional")
+      {goiabinha, _} = :binary.match(html, "produto-goiabinha")
+      assert tradicional < goiabinha
     end
 
-    test "marca produto em destaque sem estoque como esgotado", %{conn: conn} do
-      product_fixture(%{name: "Trufa", featured: true, stock: 0})
-
-      assert conn |> get(~p"/") |> html_response(200) =~ "Esgotado"
-    end
-
-    test "mostra atalhos para as categorias", %{conn: conn} do
-      category_fixture(%{name: "Tortas"})
+    test "sabor esgotado continua no cardápio com Avise-me", %{conn: conn} do
+      product_fixture(%{name: "Goiabinha", stock: 0})
 
       html = conn |> get(~p"/") |> html_response(200)
 
-      assert html =~ "Nossas categorias"
-      assert html =~ "/produtos?categoria=tortas"
+      assert html =~ "Essa fornada acabou"
+      assert html =~ "Próxima fornada: sexta"
+      assert html =~ "Avise-me"
     end
 
-    test "sem produtos em destaque mostra mensagem", %{conn: conn} do
-      assert conn |> get(~p"/") |> html_response(200) =~ "Em breve, novidades por aqui."
+    test "botão de encomendar abre o WhatsApp com o sabor", %{conn: conn} do
+      product_fixture(%{name: "Tradicional"})
+
+      html = conn |> get(~p"/") |> html_response(200)
+
+      assert html =~ "Encomendar"
+      assert html =~ "text=Oi%2C+Mar%C3%ADlia%21+Quero+encomendar+Tradicional."
+    end
+
+    test "sem sabores mostra recado", %{conn: conn} do
+      assert conn |> get(~p"/") |> html_response(200) =~ "Estou preparando a próxima fornada."
     end
   end
 end

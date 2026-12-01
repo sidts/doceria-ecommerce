@@ -1,157 +1,98 @@
 <Layouts.app flash={@flash}>
-  <%!-- Hero: no desktop a ilustração fica de fundo com o texto no centro;
-       no celular o texto vem primeiro e a ilustração inteira logo abaixo --%>
-  <section class="relative isolate overflow-hidden bg-[#fbe4e9]">
-    <img
-      src={~p"/images/hero.svg"}
-      alt=""
-      class="absolute inset-0 -z-10 hidden h-full w-full object-cover object-center sm:block"
-    />
-    <div class="mx-auto flex max-w-3xl flex-col items-center justify-center px-4 pt-14 text-center sm:min-h-[38rem] sm:py-20">
-      <div>
-        <p class="eyebrow text-base-content/60">{DoceriaWeb.StoreInfo.get(:tagline)}</p>
-        <h1 class="mt-4 text-4xl leading-tight sm:text-6xl">
-          Uma pausa doce no <em class="italic">seu dia</em>
-        </h1>
-        <p class="mx-auto mt-5 max-w-md text-base-content/70 sm:text-lg">
-          Brigadeiros, bolos e tortas preparados em pequenas fornadas, para presentear ou para se presentear.
+  <%!-- Boas-vindas: curta, para o primeiro sabor aparecer na primeira tela do celular --%>
+  <section class="mx-auto max-w-3xl px-4 pt-8 pb-6 text-center sm:px-6 sm:pt-16 sm:pb-12">
+    <h1 class="titulo-xl">Biscoitinhos de polvilho, feitos à mão.</h1>
+    <p class="corpo-l mx-auto mt-4 max-w-xl text-forno-suave">
+      Asso em fornadas pequenas aqui em Brasília. Escolha seu sabor e encomende.
+    </p>
+    <p class="recado mt-2 text-goiabada">— Marília</p>
+  </section>
+
+  <%!-- Sabores --%>
+  <section id="sabores" class="mx-auto max-w-6xl scroll-mt-24 px-4 pb-12 sm:px-6 lg:px-8">
+    <h2 class="titulo-l mb-6 text-center sm:mb-8">Sabores</h2>
+    <div
+      :if={@products != []}
+      class="mx-auto grid max-w-sm gap-6 sm:max-w-none sm:grid-cols-2 lg:grid-cols-3"
+    >
+      <.product_card :for={product <- @products} product={product} />
+    </div>
+    <p :if={@products == []} class="corpo-l text-center text-forno-suave">
+      Estou preparando a próxima fornada. Volta logo.
+    </p>
+  </section>
+
+  <%!-- Como funciona --%>
+  <section id="como-funciona" class="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 lg:px-8">
+    <h2 class="titulo-l text-center">Como funciona</h2>
+
+    <ol class="mt-8 grid gap-6 rounded-l bg-kraft p-6 text-center sm:grid-cols-3 sm:p-8">
+      <li
+        :for={
+          {icon, title, text} <- [
+            {"sequilho", "Escolha", "Veja os sabores e o que tem nesta fornada."},
+            {"sacola", "Encomende", "Me chama no WhatsApp com o sabor e a quantidade."},
+            {"entrega", "Retire ou receba",
+             "Combinamos a retirada ou a entrega em #{DoceriaWeb.StoreInfo.get(:city)}."}
+          ]
+        }
+        class="space-y-2"
+      >
+        <.icone_marca name={icon} class="mx-auto size-7" />
+        <h3 class="titulo-s">{title}</h3>
+        <p class="text-forno-suave">{text}</p>
+      </li>
+    </ol>
+  </section>
+
+  <%!-- Sobre --%>
+  <section id="sobre" class="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 sm:pb-16 lg:px-8">
+    <div class="grid items-center gap-10 md:grid-cols-[2fr_3fr] md:gap-16">
+      <div class="relative mx-auto w-56 sm:w-64">
+        <img
+          src={~p"/images/marca/personagem.png"}
+          alt="Ilustração da Marília de dólmã de confeiteira, fazendo joinha"
+          width="790"
+          height="1224"
+          class="h-auto w-full"
+        />
+        <img
+          src={~p"/images/marca/logo-selo.png"}
+          alt="Selo Produto artesanal"
+          width="640"
+          height="640"
+          class="absolute -right-4 bottom-4 h-auto w-24"
+        />
+      </div>
+
+      <div class="space-y-4">
+        <p class="rotulo text-forno-suave">Oi, eu sou a Marília</p>
+        <h2 class="titulo-l">Tudo começou no lanche do box</h2>
+        <p class="corpo-l text-forno-suave">
+          Todo mês eu levava uma fornada de sequilhos para o lanche comunitário do box de crossfit. Até que alguém perguntou: "você aceita encomenda?".
         </p>
-        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <.button href="#destaques" size="lg">Ver os doces</.button>
+        <p class="corpo-l text-forno-suave">
+          Aceitei. Sigo assando do mesmo jeito, na minha cozinha, em fornadas pequenas e com o pote bem fechado.
+        </p>
+        <div class="flex flex-col gap-3 pt-2 sm:flex-row">
           <.button
             href={DoceriaWeb.StoreInfo.whatsapp_url()}
-            variant="outline"
-            size="lg"
+            variant="leve"
             target="_blank"
             rel="noopener"
           >
-            Encomendar
+            Falar com a Marília
+          </.button>
+          <.button
+            href={DoceriaWeb.StoreInfo.instagram_url()}
+            variant="contorno"
+            target="_blank"
+            rel="noopener"
+          >
+            Ver no Instagram
           </.button>
         </div>
       </div>
     </div>
-    <img src={~p"/images/hero.svg"} alt="" class="mt-8 w-full sm:hidden" />
-  </section>
-
-  <%!-- Destaques --%>
-  <section id="destaques" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8">
-    <.section_heading eyebrow="Feitos hoje" subtitle="Os queridinhos da casa, saindo do forno.">
-      Destaques
-    </.section_heading>
-
-    <div
-      :if={@featured_products != []}
-      class="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4"
-    >
-      <.product_card :for={product <- @featured_products} product={product} />
-    </div>
-    <p :if={@featured_products == []} class="mt-12 text-center text-base-content/60">
-      Em breve, novidades por aqui.
-    </p>
-  </section>
-
-  <%!-- Categorias --%>
-  <section :if={@categories != []} class="bg-base-200">
-    <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
-      <.section_heading eyebrow="Para cada ocasião">Nossas categorias</.section_heading>
-
-      <ul class="mt-12 flex flex-wrap justify-center gap-6 sm:gap-10">
-        <li :for={category <- @categories}>
-          <a
-            href={"/produtos?categoria=" <> category.slug}
-            class="group flex w-24 flex-col items-center gap-3 text-center sm:w-32"
-          >
-            <img
-              src={category_image(category)}
-              alt=""
-              class="size-24 rounded-full border-4 border-base-100 shadow-sm transition group-hover:-translate-y-1 group-hover:shadow-md sm:size-32"
-            />
-            <span class="eyebrow text-base-content/80">{category.name}</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <%!-- Nossa história --%>
-  <section id="sobre" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8">
-    <div class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-      <img
-        src={~p"/images/doces/bolos.svg"}
-        alt="Ilustração de um bolo com cobertura de chocolate"
-        class="mx-auto w-full max-w-sm rounded-box"
-      />
-      <div class="space-y-5">
-        <p class="eyebrow text-base-content/60">Nossa história</p>
-        <h2 class="text-3xl sm:text-4xl">Receitas de família, feitas uma a uma</h2>
-        <p class="text-base-content/70">
-          Tudo começou na cozinha de casa, com o caderno de receitas da avó e muita vontade de adoçar os dias de quem a gente gosta. Hoje seguimos do mesmo jeito: ingredientes de verdade, fornadas pequenas e cuidado em cada detalhe.
-        </p>
-        <.button
-          href={DoceriaWeb.StoreInfo.instagram_url()}
-          variant="dark"
-          target="_blank"
-          rel="noopener"
-        >
-          Acompanhe no Instagram
-        </.button>
-      </div>
-    </div>
-  </section>
-
-  <%!-- Como funciona --%>
-  <section class="bg-secondary/40">
-    <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
-      <.section_heading eyebrow="Simples assim">Como encomendar</.section_heading>
-
-      <ol class="mt-12 grid gap-8 text-center sm:grid-cols-3">
-        <li
-          :for={
-            {{icon, title, text}, n} <-
-              Enum.with_index(
-                [
-                  {"hero-cake", "Escolha", "Navegue pelos doces e monte seu pedido."},
-                  {"hero-credit-card", "Pague online", "Cartão ou Pix, com segurança."},
-                  {"hero-gift", "Receba ou retire",
-                   "Entregamos na sua casa ou você retira na loja."}
-                ],
-                1
-              )
-          }
-          class="space-y-3"
-        >
-          <span class="mx-auto flex size-14 items-center justify-center rounded-full bg-base-100">
-            <.icon name={icon} class="size-6" />
-          </span>
-          <h3 class="text-xl">{n}. {title}</h3>
-          <p class="text-sm text-base-content/70">{text}</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <%!-- Contato --%>
-  <section class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
-    <p class="eyebrow text-base-content/60">Fale com a gente</p>
-    <h2 class="mt-3 text-3xl sm:text-4xl">Encomendas especiais e festas</h2>
-    <p class="mx-auto mt-4 max-w-xl text-base-content/70">
-      Aniversário, casamento ou um mimo para alguém? Chama no WhatsApp que a gente monta o pedido com você.
-    </p>
-    <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-      <.button href={DoceriaWeb.StoreInfo.whatsapp_url()} target="_blank" rel="noopener">
-        <.icon name="hero-chat-bubble-left-right" class="size-4" /> WhatsApp
-      </.button>
-      <.button
-        href={DoceriaWeb.StoreInfo.instagram_url()}
-        variant="outline"
-        target="_blank"
-        rel="noopener"
-      >
-        <.icon name="hero-camera" class="size-4" /> @{DoceriaWeb.StoreInfo.get(:instagram)}
-      </.button>
-    </div>
-    <p class="mt-6 text-sm text-base-content/60">
-      {DoceriaWeb.StoreInfo.get(:address)} · {DoceriaWeb.StoreInfo.get(:opening_hours)}
-    </p>
   </section>
 </Layouts.app>

@@ -18,47 +18,144 @@
   themes: false;
 }
 
-/* Tema da doceria: tons pastel (creme, rosa-chá, menta e baunilha) com texto cor de cacau.
-   Gerador de temas: https://daisyui.com/theme-generator/ */
+/* Design system "Sequilhos da Marília".
+   Dois temas: "claro" (cozinha de dia, padrão) e "escuro" (cozinha à noite),
+   escolhido automaticamente pelo sistema do aparelho. */
 @plugin "daisyui/packages/bundle/daisyui-theme" {
-  name: "doceria";
+  name: "claro";
   default: true;
   prefersdark: false;
   color-scheme: "light";
-  --color-base-100: #fffaf6;
-  --color-base-200: #fbf0ea;
-  --color-base-300: #f2e1d8;
-  --color-base-content: #4a3530;
-  --color-primary: #e9b7c1;
-  --color-primary-content: #4a3530;
-  --color-secondary: #c6e4d6;
-  --color-secondary-content: #3a4a42;
-  --color-accent: #f5dfa0;
-  --color-accent-content: #4a3530;
-  --color-neutral: #5a413a;
-  --color-neutral-content: #fffaf6;
-  --color-info: #a9cbe8;
-  --color-info-content: #24384a;
-  --color-success: #a8d5b5;
-  --color-success-content: #1f3a28;
-  --color-warning: #f3cf8e;
-  --color-warning-content: #4a3418;
-  --color-error: #e8a0a0;
-  --color-error-content: #4a1f1f;
-  --radius-selector: 1rem;
-  --radius-field: 0.5rem;
-  --radius-box: 1rem;
+  --color-base-100: #fbf5ea; /* polvilho */
+  --color-base-200: #fffdf8; /* polvilho-alto */
+  --color-base-300: #e2d2b8; /* linha */
+  --color-base-content: #3b2a20; /* forno */
+  --color-primary: #a8343a; /* goiabada */
+  --color-primary-content: #fffdf8; /* on-goiabada */
+  --color-secondary: #eadbc0; /* kraft */
+  --color-secondary-content: #3b2a20;
+  --color-accent: #b8722f; /* canela */
+  --color-accent-content: #fffdf8;
+  --color-neutral: #3b2a20; /* forno */
+  --color-neutral-content: #fbf5ea;
+  --color-info: #6b5444;
+  --color-info-content: #fffdf8;
+  --color-success: #4e6b3c; /* erva */
+  --color-success-content: #fffdf8;
+  --color-warning: #b8722f;
+  --color-warning-content: #fffdf8;
+  --color-error: #8e2a30;
+  --color-error-content: #fffdf8;
+  --radius-selector: 999px;
+  --radius-field: 8px;
+  --radius-box: 24px;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
-  --border: 1px;
+  --border: 2px;
   --depth: 0;
   --noise: 0;
 }
 
-/* Tipografia: serifa elegante nos títulos e sans arredondada no texto */
+@plugin "daisyui/packages/bundle/daisyui-theme" {
+  name: "escuro";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: #231b16;
+  --color-base-200: #2e241e;
+  --color-base-300: #44362c;
+  --color-base-content: #f5eadb;
+  --color-primary: #e8847c;
+  --color-primary-content: #2a1612;
+  --color-secondary: #3d3028;
+  --color-secondary-content: #f5eadb;
+  --color-accent: #d99a5b;
+  --color-accent-content: #2a1612;
+  --color-neutral: #f5eadb;
+  --color-neutral-content: #231b16;
+  --color-info: #cdbba6;
+  --color-info-content: #231b16;
+  --color-success: #9dbb86;
+  --color-success-content: #231b16;
+  --color-warning: #d99a5b;
+  --color-warning-content: #231b16;
+  --color-error: #f09a92;
+  --color-error-content: #2a1612;
+  --radius-selector: 999px;
+  --radius-field: 8px;
+  --radius-box: 24px;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 2px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Tokens da marca com os nomes do manual (bg-kraft, text-forno-suave...).
+   Use sempre os tokens, nunca hex soltos: eles trocam juntos no tema escuro. */
+:root {
+  --polvilho: #fbf5ea;
+  --polvilho-alto: #fffdf8;
+  --kraft: #eadbc0;
+  --linha: #e2d2b8;
+  --linha-forte: #9a7f63;
+  --forno: #3b2a20;
+  --forno-suave: #6b5444;
+  --goiabada: #a8343a;
+  --goiabada-forte: #8e2a30;
+  --on-goiabada: #fffdf8;
+  --goiabada-clara: #f6dcd5;
+  --canela: #b8722f;
+  --erva: #4e6b3c;
+  --erva-clara: #e1ead6;
+  --sombra-cartao: 0 1px 0 rgba(59, 42, 32, 0.06), 0 8px 20px rgba(59, 42, 32, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="claro"]) {
+    --polvilho: #231b16;
+    --polvilho-alto: #2e241e;
+    --kraft: #3d3028;
+    --linha: #44362c;
+    --linha-forte: #8c7663;
+    --forno: #f5eadb;
+    --forno-suave: #cdbba6;
+    --goiabada: #e8847c;
+    --goiabada-forte: #f09a92;
+    --on-goiabada: #2a1612;
+    --goiabada-clara: #4a2724;
+    --canela: #d99a5b;
+    --erva: #9dbb86;
+    --erva-clara: #2f3b27;
+    --sombra-cartao: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+}
+
+@theme inline {
+  --color-polvilho: var(--polvilho);
+  --color-polvilho-alto: var(--polvilho-alto);
+  --color-kraft: var(--kraft);
+  --color-linha: var(--linha);
+  --color-linha-forte: var(--linha-forte);
+  --color-forno: var(--forno);
+  --color-forno-suave: var(--forno-suave);
+  --color-goiabada: var(--goiabada);
+  --color-goiabada-forte: var(--goiabada-forte);
+  --color-on-goiabada: var(--on-goiabada);
+  --color-goiabada-clara: var(--goiabada-clara);
+  --color-canela: var(--canela);
+  --color-erva: var(--erva);
+  --color-erva-clara: var(--erva-clara);
+  --shadow-cartao: var(--sombra-cartao);
+}
+
+/* Tipografia: Fraunces (títulos), Nunito (texto) e Caveat (recado da Marília) */
 @theme {
-  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --font-titulo: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-recado: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --radius-m: 14px;
+  --radius-l: 24px;
 }
 
 /* Add variants based on LiveView classes */
@@ -72,16 +169,63 @@
 /* This file is for your main application CSS */
 
 @layer base {
-  h1, h2, h3, .font-display {
-    font-family: var(--font-serif);
+  h1, h2, h3, .font-titulo {
+    font-family: var(--font-titulo);
+    font-weight: 600;
+    font-variation-settings: "SOFT" 100;
     letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--forno);
+    outline-offset: 3px;
   }
 }
 
-/* Rótulo pequeno em caixa alta, usado em navegação e botões */
-@utility eyebrow {
+/* Escala tipográfica do manual */
+@utility titulo-xl { font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.02em; @media (width >= 40rem) { font-size: 3.5rem; line-height: 3.75rem; } }
+@utility titulo-l { font-size: 2rem; line-height: 2.5rem; @media (width >= 40rem) { font-size: 2.5rem; line-height: 2.875rem; } }
+@utility titulo-m { font-size: 1.75rem; line-height: 2.125rem; }
+@utility titulo-s { font-size: 1.3125rem; line-height: 1.75rem; }
+@utility corpo-l { font-size: 1.125rem; line-height: 1.75rem; }
+@utility preco { font-size: 1.125rem; line-height: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+@utility legenda { font-size: 0.8125rem; line-height: 1.125rem; font-weight: 600; }
+@utility recado { font-family: var(--font-recado); font-size: 1.625rem; line-height: 1.875rem; font-weight: 600; }
+
+/* Rótulo: única coisa em caixa alta na marca (etiquetas e sobretítulos) */
+@utility rotulo {
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  line-height: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+/* Ícones de traço da marca (priv/static/images/marca/icones/*.svg), pintados
+   com a cor do texto via máscara para funcionar nos dois temas */
+@utility icone-marca {
+  display: inline-block;
+  background-color: currentColor;
+  mask: var(--icone) center / contain no-repeat;
+}
+
+/* Logo do topo: no tema claro usa o PNG original (logo-horizontal.png).
+   No tema escuro o nome do PNG (cor forno) sumiria no fundo, então entra a
+   versão "Assinatura" do design system: círculo da Marília + nome em texto,
+   que segue os tokens (nome em creme, "da Marília" em canela). */
+@utility logo-claro {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="claro"]) & {
+      display: none;
+    }
+  }
+}
+
+@utility logo-escuro {
+  display: none;
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="claro"]) & {
+      display: flex;
+    }
+  }
 }

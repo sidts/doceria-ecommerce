@@ -1,7 +1,7 @@
 defmodule DoceriaWeb.Layouts do
   @moduledoc """
   Layouts da aplicação: o `root.html.heex` (esqueleto HTML) e o layout
-  `app/1` com header e footer da loja.
+  `app/1` com topo e rodapé da loja, no visual Sequilhos da Marília.
   """
   use DoceriaWeb, :html
 
@@ -42,7 +42,10 @@ defmodule DoceriaWeb.Layouts do
         {render_slot(@inner_block)}
       </main>
 
-      <.site_footer />
+      <.site_footer
+        account_href={account_href(@current_scope)}
+        account_label={account_label(@current_scope)}
+      />
     </div>
 
     <.flash_group flash={@flash} />
@@ -50,80 +53,64 @@ defmodule DoceriaWeb.Layouts do
   end
 
   @nav_links [
-    {"Início", "/"},
-    {"Doces", "/#destaques"},
-    {"Sobre", "/#sobre"},
-    {"Contato", "#contato"}
+    {"Sabores", "/#sabores"},
+    {"Como funciona", "/#como-funciona"},
+    {"Sobre", "/#sobre"}
   ]
 
   attr :current_scope, :map, default: nil
 
   defp site_header(assigns) do
-    logged_in? = logged_in?(assigns.current_scope)
-
     assigns =
       assigns
       |> assign(:nav_links, @nav_links)
-      |> assign(:account_href, if(logged_in?, do: "/users/settings", else: "/users/log-in"))
-      |> assign(:account_label, if(logged_in?, do: "Minha conta", else: "Entrar"))
+      |> assign(:account_href, account_href(assigns.current_scope))
+      |> assign(:account_label, account_label(assigns.current_scope))
 
     ~H"""
-    <header class="sticky top-0 z-40 border-b border-base-300 bg-base-100/90 backdrop-blur">
-      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
-        <div class="flex flex-1 items-center">
-          <button
-            type="button"
-            class="btn btn-ghost btn-square md:hidden"
-            aria-label="Abrir menu"
-            aria-controls="mobile-menu"
-            phx-click={JS.toggle(to: "#mobile-menu") |> JS.toggle_class("hidden", to: ".menu-icon")}
-          >
-            <.icon name="hero-bars-3" class="menu-icon size-6" />
-            <.icon name="hero-x-mark" class="menu-icon hidden size-6" />
-          </button>
-
-          <nav class="hidden md:block" aria-label="Principal">
-            <ul class="flex items-center gap-6">
-              <li :for={{label, href} <- @nav_links}>
-                <a href={href} class="eyebrow text-base-content/70 transition hover:text-base-content">
-                  {label}
-                </a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-
-        <a href="/" class="flex items-center gap-2" aria-label="Doceria, página inicial">
-          <img src={~p"/images/logo.svg"} alt="" class="size-9 sm:size-10" />
-          <span class="font-display text-2xl sm:text-3xl">{StoreInfo.get(:name)}</span>
+    <header class="sticky top-0 z-40 border-b border-linha bg-polvilho/95 backdrop-blur">
+      <div class="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6 lg:px-8">
+        <a href="/" class="shrink-0" aria-label="Sequilhos da Marília, início">
+          <img
+            src={~p"/images/marca/logo-horizontal.png"}
+            alt="Sequilhos da Marília"
+            width="1500"
+            height="440"
+            class="logo-claro h-auto w-[180px] sm:w-[220px]"
+          />
+          <span class="logo-escuro items-center gap-2.5">
+            <img
+              src={~p"/images/marca/favicon-192.png"}
+              alt=""
+              width="192"
+              height="192"
+              class="size-12 sm:size-14"
+            />
+            <span class="sm:hidden"><.assinatura size="p" /></span>
+            <span class="hidden sm:block"><.assinatura /></span>
+          </span>
         </a>
 
-        <div class="flex flex-1 items-center justify-end gap-1 sm:gap-3">
+        <nav class="hidden lg:block" aria-label="Principal">
+          <ul class="flex items-center gap-8">
+            <li :for={{label, href} <- @nav_links}>
+              <a href={href} class="font-bold text-forno-suave transition hover:text-forno">
+                {label}
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <.status_etiqueta />
           <a
             href={@account_href}
-            class="eyebrow hidden text-base-content/70 transition hover:text-base-content sm:inline"
+            class="hidden font-bold text-forno-suave transition hover:text-forno md:inline"
           >
             {@account_label}
           </a>
-          <a href="/carrinho" class="btn btn-ghost btn-circle" aria-label="Carrinho, 0 itens">
-            <div class="indicator">
-              <.icon name="hero-shopping-bag" class="size-6" />
-              <span class="badge badge-primary badge-xs indicator-item">0</span>
-            </div>
-          </a>
         </div>
       </div>
-
-      <nav id="mobile-menu" class="hidden border-t border-base-300 md:hidden" aria-label="Menu">
-        <ul class="flex flex-col px-4 py-2">
-          <li :for={{label, href} <- @nav_links}>
-            <a href={href} class="eyebrow block py-3">{label}</a>
-          </li>
-          <li>
-            <a href={@account_href} class="eyebrow block py-3">{@account_label}</a>
-          </li>
-        </ul>
-      </nav>
     </header>
     """
   end
@@ -131,70 +118,88 @@ defmodule DoceriaWeb.Layouts do
   defp logged_in?(%{user: user}) when not is_nil(user), do: true
   defp logged_in?(_scope), do: false
 
+  defp account_href(scope),
+    do: if(logged_in?(scope), do: "/users/settings", else: "/users/log-in")
+
+  defp account_label(scope), do: if(logged_in?(scope), do: "Minha conta", else: "Entrar")
+
+  @doc "Etiqueta de disponibilidade, controlada por `config :doceria, :store`."
+  attr :class, :any, default: nil
+
+  def status_etiqueta(assigns) do
+    ~H"""
+    <.etiqueta :if={StoreInfo.get(:orders_open)} variant="erva" class={@class}>
+      <span class="sm:hidden">Abertas</span>
+      <span class="hidden sm:inline">Encomendas abertas</span>
+    </.etiqueta>
+    <.etiqueta :if={!StoreInfo.get(:orders_open)} class={@class}>
+      Próxima fornada: {StoreInfo.get(:next_batch)}
+    </.etiqueta>
+    """
+  end
+
+  attr :account_href, :string, required: true
+  attr :account_label, :string, required: true
+
   defp site_footer(assigns) do
     ~H"""
-    <footer id="contato" class="bg-neutral text-neutral-content">
-      <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-8">
-        <div class="space-y-3 md:col-span-2">
-          <div class="flex items-center gap-2">
-            <img src={~p"/images/logo.svg"} alt="" class="size-9" />
-            <span class="font-display text-2xl">{StoreInfo.get(:name)}</span>
-          </div>
-          <p class="max-w-xs text-sm text-neutral-content/70">{StoreInfo.get(:tagline)}.</p>
-          <div class="flex gap-2 pt-2">
-            <a
-              href={StoreInfo.instagram_url()}
-              class="btn btn-circle btn-sm btn-ghost border-neutral-content/30"
-              aria-label="Instagram"
-              target="_blank"
-              rel="noopener"
-            >
-              <.icon name="hero-camera" class="size-4" />
-            </a>
-            <a
-              href={StoreInfo.whatsapp_url()}
-              class="btn btn-circle btn-sm btn-ghost border-neutral-content/30"
-              aria-label="WhatsApp"
-              target="_blank"
-              rel="noopener"
-            >
-              <.icon name="hero-chat-bubble-left-right" class="size-4" />
-            </a>
-          </div>
+    <footer id="contato" class="bg-kraft text-forno">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+        <div class="space-y-3">
+          <.assinatura />
+          <p class="max-w-xs text-forno-suave">{StoreInfo.get(:tagline)}.</p>
         </div>
 
-        <div class="space-y-3 text-sm">
-          <h2 class="eyebrow font-sans text-neutral-content/60">Loja</h2>
+        <div class="space-y-3">
+          <h2 class="rotulo font-sans text-forno-suave">Encomendas</h2>
           <ul class="space-y-2">
-            <li><a href="/" class="hover:underline">Início</a></li>
-            <li><a href="/#destaques" class="hover:underline">Doces</a></li>
-            <li><a href="/#sobre" class="hover:underline">Nossa história</a></li>
+            <li>{StoreInfo.get(:order_deadline)}.</li>
+            <li>
+              Pagamento: {StoreInfo.payment_methods_text()}.
+            </li>
+            <li>Retirada ou entrega em {StoreInfo.get(:city)}.</li>
           </ul>
         </div>
 
-        <div class="space-y-3 text-sm">
-          <h2 class="eyebrow font-sans text-neutral-content/60">Contato</h2>
-          <ul class="space-y-2 text-neutral-content/90">
+        <div class="space-y-3">
+          <h2 class="rotulo font-sans text-forno-suave">Fale comigo</h2>
+          <ul class="space-y-2">
             <li>
-              <a href={StoreInfo.whatsapp_url()} class="hover:underline">
-                {StoreInfo.get(:whatsapp)}
+              <a href={StoreInfo.whatsapp_url()} class="font-bold underline-offset-4 hover:underline">
+                WhatsApp {StoreInfo.get(:whatsapp)}
               </a>
             </li>
             <li>
-              <a href={"mailto:" <> StoreInfo.get(:email)} class="hover:underline">
+              <a
+                href={StoreInfo.instagram_url()}
+                class="font-bold underline-offset-4 hover:underline"
+              >
+                Instagram @{StoreInfo.get(:instagram)}
+              </a>
+            </li>
+            <li>
+              <a
+                href={"mailto:" <> StoreInfo.get(:email)}
+                class="underline-offset-4 hover:underline"
+              >
                 {StoreInfo.get(:email)}
               </a>
             </li>
-            <li>{StoreInfo.get(:address)}</li>
-            <li>{StoreInfo.get(:opening_hours)}</li>
+            <li class="md:hidden">
+              <a href={@account_href} class="underline-offset-4 hover:underline">
+                {@account_label}
+              </a>
+            </li>
           </ul>
         </div>
       </div>
 
-      <div class="border-t border-neutral-content/15">
-        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-neutral-content/60 sm:flex-row sm:px-6 lg:px-8">
-          <p>© {Date.utc_today().year} {StoreInfo.get(:name)}. Todos os direitos reservados.</p>
-          <a href="#" class="eyebrow hover:text-neutral-content">Voltar ao topo ↑</a>
+      <div class="border-t border-linha">
+        <div class="legenda mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-forno-suave sm:flex-row sm:px-6 lg:px-8">
+          <p>
+            © {Date.utc_today().year} {StoreInfo.get(:name)}. Feito à mão em {StoreInfo.get(:city)}.
+          </p>
+          <a href="#" class="hover:text-forno">Voltar ao topo ↑</a>
         </div>
       </div>
     </footer>

@@ -4,9 +4,6 @@ defmodule DoceriaWeb.PageController do
   alias Doceria.Catalog
 
   def home(conn, _params) do
-    render(conn, :home,
-      featured_products: Catalog.list_featured_products(4),
-      categories: Catalog.list_categories()
-    )
+    render(conn, :home, products: Catalog.list_menu_products())
   end
 end

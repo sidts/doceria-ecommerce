@@ -28,6 +28,16 @@ defmodule Doceria.Catalog do
     Repo.all(from p in active_products(), order_by: p.name, preload: :category)
   end
 
+  @doc """
+  Produtos ativos na ordem do cardápio: a ordem de cadastro (os sabores da
+  casa primeiro, os novos depois). Esgotados continuam na lista.
+  """
+  def list_menu_products do
+    Repo.all(
+      from p in active_products(), order_by: [asc: p.inserted_at, asc: p.id], preload: :category
+    )
+  end
+
   @doc "Produtos ativos marcados como destaque, para a página inicial."
   def list_featured_products(limit \\ 4) do
     Repo.all(
