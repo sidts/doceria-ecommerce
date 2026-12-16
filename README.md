@@ -119,7 +119,7 @@ Contextos previstos: `Orders` (carrinho e pedidos, #15).
 ### Convenções
 
 - Valores em dinheiro são guardados **em centavos** (`price_cents`) e formatados com `<.price cents={...} />`.
-- **Preço e estoque ficam no tamanho do pote** (`ProductVariant`), não no sabor: cada sabor tem os seus tamanhos (o peso muda por sabor). O cartão usa `Product.default_variant/1` (o pote do meio) e `Product.selected_variant/2`; peso sempre com `ProductVariant.weight_label/1` (`"200 g"`).
+- **Preço e estoque ficam no tamanho do pote** (`ProductVariant`), não no sabor: cada sabor tem os seus tamanhos (o peso muda por sabor). O cartão usa `Product.default_variant/1` (o pote do meio) e `Product.selected_variant/2`; peso sempre com `ProductVariant.weight_label/1` (`"200 g"`). Telas que mostram cartões de sabor tratam o evento `"selecionar_tamanho"` com `DoceriaWeb.Cardapio.parse_selection/1`.
 - URLs de produtos e categorias usam **slug**, gerado automaticamente a partir do nome.
 - Dados de contato da loja ficam em `config :doceria, :store` (`config/config.exs`).
 - **Usuário logado**: use `@current_scope.user` (nunca `@current_user`) e passe `current_scope={@current_scope}` para o `<Layouts.app>`. Páginas que exigem login entram no `live_session :require_authenticated_user` do router; páginas abertas, no `live_session :current_user`. Páginas do painel ficam em `DoceriaWeb.Admin`, no `live_session :require_admin` do scope `/admin`, e usam `<Layouts.admin active={:secao}>`; ao criar uma seção, troque o `nil` dela em `admin_sections/0` (`layouts.ex`) pelo caminho.
@@ -133,7 +133,7 @@ Veja o [CONTRIBUTING.md](CONTRIBUTING.md): fluxo de branches, padrão de commits
 
 ### Área pública
 - **Página inicial**: apresentação da loja e destaques
-- **Catálogo de produtos**: listagem dos doces, com filtro por categoria, busca e página de detalhe
+- **Catálogo de produtos** (`/sabores`): listagem dos doces, com filtro por categoria, busca (sem diferenciar acentos), paginação e página de detalhe (`/sabores/:slug`) com o seletor de tamanho
 - **Carrinho**: funciona também para visitantes e é mesclado ao carrinho do usuário no login
 
 ### Área do cliente

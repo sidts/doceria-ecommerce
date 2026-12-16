@@ -119,6 +119,7 @@ defmodule DoceriaWeb.UIComponents do
   attr :product, :map, required: true
   attr :selected, :map, default: nil, doc: "tamanho escolhido (ProductVariant)"
   attr :event, :string, default: "selecionar_tamanho"
+  attr :href, :string, default: nil, doc: "página do sabor; o nome e a imagem viram link"
 
   def product_card(assigns) do
     personagem = personagem(assigns.product.slug)
@@ -175,7 +176,16 @@ defmodule DoceriaWeb.UIComponents do
 
       <div class="flex flex-1 flex-col gap-3 p-4">
         <div class="flex-1 space-y-1">
-          <h3 class="titulo-m">{@product.name}</h3>
+          <h3 class="titulo-m">
+            <.link
+              :if={@href}
+              navigate={@href}
+              class="underline-offset-4 decoration-2 hover:text-roxo hover:underline"
+            >
+              {@product.name}
+            </.link>
+            <span :if={!@href}>{@product.name}</span>
+          </h3>
           <p :if={@product.description} class="text-tinta-suave">
             {@product.description}
           </p>

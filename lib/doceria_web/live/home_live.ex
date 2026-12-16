@@ -19,21 +19,16 @@ defmodule DoceriaWeb.HomeLive do
   end
 
   @impl true
-  def handle_event(
-        "selecionar_tamanho",
-        %{"produto" => product_id, "tamanho" => variant_id},
-        socket
-      ) do
-    with {id, ""} <- Integer.parse(product_id),
-         %Product{} = product <- Catalog.get_active_product(id) do
-      variant = Product.selected_variant(product, variant_id)
+  def handle_event("selecionar_tamanho", params, socket) do
+    case DoceriaWeb.Cardapio.parse_selection(params) do
+      {:ok, product, variant_id} ->
+        {:noreply,
+         socket
+         |> update(:selected, &Map.put(&1, product.id, variant_id))
+         |> stream_insert(:products, product)}
 
-      {:noreply,
-       socket
-       |> update(:selected, &Map.put(&1, product.id, variant && variant.id))
-       |> stream_insert(:products, product)}
-    else
-      _ -> {:noreply, socket}
+      :error ->
+        {:noreply, socket}
     end
   end
 end

@@ -150,4 +150,68 @@ defmodule Doceria.CatalogTest do
       refute Catalog.get_active_product(-1)
     end
   end
+
+  describe "list_catalog/1" do
+    setup do
+      sequilhos = category_fixture(%{name: "Sequilhos"})
+      kits = category_fixture(%{name: "Kits"})
+
+      tradicional = product_fixture(%{name: "Tradicional", category_id: sequilhos.id})
+
+      chocolate =
+        product_fixture(%{name: "Chocolate Branco com Avelã", category_id: sequilhos.id})
+
+      kit = product_fixture(%{name: "Kit Presente", category_id: kits.id})
+      product_fixture(%{name: "Inativo", active: false, category_id: sequilhos.id})
+
+      %{tradicional: tradicional, chocolate: chocolate, kit: kit}
+    end
+
+    defp names(result), do: Enum.map(result.entries, & &1.name)
+
+    test "lista os ativos na ordem do cardápio, com os tamanhos" do
+      result = Catalog.list_catalog()
+
+      assert names(result) == ["Tradicional", "Chocolate Branco com Avelã", "Kit Presente"]
+      assert result.total == 3
+      assert %{page: 1, total_pages: 1} = result
+      assert Enum.all?(result.entries, &is_list(&1.variants))
+    end
+
+    test "filtra por categoria" do
+      assert names(Catalog.list_catalog(categoria: "kits")) == ["Kit Presente"]
+      assert Catalog.list_catalog(categoria: "nao-existe").total == 0
+      assert Catalog.list_catalog(categoria: "").total == 3
+    end
+
+    test "busca pelo nome sem diferenciar maiúsculas nem acentos" do
+      assert names(Catalog.list_catalog(busca: "avela")) == ["Chocolate Branco com Avelã"]
+      assert names(Catalog.list_catalog(busca: "  TRADI ")) == ["Tradicional"]
+      assert Catalog.list_catalog(busca: "   ").total == 3
+    end
+
+    test "trata % e _ da busca como texto" do
+      assert Catalog.list_catalog(busca: "%").total == 0
+      assert Catalog.list_catalog(busca: "_").total == 0
+    end
+
+    test "combina categoria e busca" do
+      assert Catalog.list_catalog(categoria: "kits", busca: "tradicional").total == 0
+      assert names(Catalog.list_catalog(categoria: "sequilhos", busca: "tra")) == ["Tradicional"]
+    end
+
+    test "pagina e corrige página fora do intervalo" do
+      page2 = Catalog.list_catalog(por_pagina: 2, pagina: 2)
+      assert names(page2) == ["Kit Presente"]
+      assert %{page: 2, total_pages: 2, total: 3} = page2
+
+      assert Catalog.list_catalog(por_pagina: 2, pagina: 99).page == 2
+      assert Catalog.list_catalog(por_pagina: 2, pagina: -1).page == 1
+    end
+
+    test "list_categories_with_products/0 traz só categorias com sabor ativo" do
+      category_fixture(%{name: "Vazia"})
+      assert Enum.map(Catalog.list_categories_with_products(), & &1.name) == ["Kits", "Sequilhos"]
+    end
+  end
 end
