@@ -7,7 +7,7 @@ defmodule DoceriaWeb.PageControllerTest do
     html = conn |> get(~p"/") |> html_response(200)
 
     assert html =~ ~s(lang="pt-BR")
-    assert html =~ "/images/marca/logo-horizontal.png"
+    assert html =~ "/images/marca/logo-principal.png"
     assert html =~ "Encomendas abertas"
     assert html =~ "Entrar"
     # rodapé com dados da loja
@@ -43,6 +43,10 @@ defmodule DoceriaWeb.PageControllerTest do
       assert html =~ "R$ 18,00"
       assert html =~ "Queridinho"
       refute html =~ "Fora de linha"
+
+      # cada sabor com o seu personagem
+      assert html =~ "/images/marca/personagens/rolinho.svg"
+      assert html =~ "/images/marca/personagens/goiabinha.svg"
 
       {tradicional, _} = :binary.match(html, "produto-tradicional")
       {goiabinha, _} = :binary.match(html, "produto-goiabinha")

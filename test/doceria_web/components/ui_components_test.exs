@@ -19,11 +19,11 @@ defmodule DoceriaWeb.UIComponentsTest do
 
     html =
       rendered_to_string(~H"""
-      <UIComponents.etiqueta variant="erva">Encomendas abertas</UIComponents.etiqueta>
+      <UIComponents.etiqueta variant="aviso">Encomendas abertas</UIComponents.etiqueta>
       """)
 
     assert html =~ "Encomendas abertas"
-    assert html =~ "bg-erva-clara"
+    assert html =~ "bg-azul-ceu"
     assert html =~ ~s(aria-hidden="true")
   end
 

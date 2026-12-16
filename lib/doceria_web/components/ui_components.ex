@@ -5,7 +5,7 @@ defmodule DoceriaWeb.UIComponents do
 
   Regras do manual que valem para todos:
 
-    * cores só pelos tokens (`bg-kraft`, `text-forno-suave`...), nunca hex;
+    * cores só pelos tokens (`bg-lilas-clarinho`, `text-tinta-suave`...), nunca hex;
     * caixa alta só no `rotulo` (etiquetas e sobretítulos);
     * tudo arredondado: cartões `rounded-l`, opções `rounded-m`, botões em pílula.
   """
@@ -35,9 +35,9 @@ defmodule DoceriaWeb.UIComponents do
       @align == "center" && "text-center mx-auto max-w-2xl",
       @class
     ]}>
-      <p :if={@eyebrow} class="rotulo text-forno-suave">{@eyebrow}</p>
+      <p :if={@eyebrow} class="rotulo text-tinta-suave">{@eyebrow}</p>
       <h2 class="titulo-l">{render_slot(@inner_block)}</h2>
-      <p :if={@subtitle} class="corpo-l text-forno-suave">{@subtitle}</p>
+      <p :if={@subtitle} class="corpo-l text-tinta-suave">{@subtitle}</p>
     </div>
     """
   end
@@ -46,12 +46,14 @@ defmodule DoceriaWeb.UIComponents do
   Etiqueta: uma ou duas palavras sobre um sabor ou sobre a loja.
   A cor sempre tem significado; nunca use como botão.
 
-    * `neutra` (kraft): informação, como peso;
-    * `goiabada`: destaque ("Queridinho"), no máximo uma por cartão;
-    * `erva`: disponibilidade ("Encomendas abertas"), com bolinha;
-    * `esgotado`: "Essa fornada acabou".
+    * `neutra` (`nuvem-alto` com contorno `linha`): informação, como peso;
+    * `destaque` (`roxo` sobre `lilas-clarinho`): "Queridinho", "Novo sabor",
+      no máximo uma por cartão;
+    * `aviso` (`azul-fundo` sobre `azul-ceu`, com bolinha): disponibilidade,
+      como "Encomendas abertas";
+    * `esgotado` (contorno `linha-forte`): "Essa fornada acabou".
   """
-  attr :variant, :string, default: "neutra", values: ~w(neutra goiabada erva esgotado)
+  attr :variant, :string, default: "neutra", values: ~w(neutra destaque aviso esgotado)
   attr :class, :any, default: nil
   slot :inner_block, required: true
 
@@ -62,55 +64,90 @@ defmodule DoceriaWeb.UIComponents do
       etiqueta_class(@variant),
       @class
     ]}>
-      <span :if={@variant == "erva"} class="size-[7px] rounded-full bg-erva" aria-hidden="true" />
+      <span
+        :if={@variant == "aviso"}
+        class="size-[7px] rounded-full bg-azul-fundo"
+        aria-hidden="true"
+      />
       {render_slot(@inner_block)}
     </span>
     """
   end
 
-  defp etiqueta_class("neutra"), do: "bg-kraft text-forno"
-  defp etiqueta_class("goiabada"), do: "bg-goiabada-clara text-goiabada"
-  defp etiqueta_class("erva"), do: "bg-erva-clara text-erva"
+  defp etiqueta_class("neutra"),
+    do: "bg-nuvem-alto text-tinta shadow-[inset_0_0_0_1.5px_var(--linha)]"
+
+  defp etiqueta_class("destaque"), do: "bg-lilas-clarinho text-roxo"
+  defp etiqueta_class("aviso"), do: "bg-azul-ceu text-azul-fundo"
 
   defp etiqueta_class("esgotado"),
-    do: "bg-polvilho-alto text-forno-suave shadow-[inset_0_0_0_1.5px_var(--linha-forte)]"
+    do: "bg-nuvem-alto text-tinta-suave shadow-[inset_0_0_0_1.5px_var(--linha-forte)]"
+
+  # Personagem e cor de fundo da área de imagem de cada sabor, pelo slug.
+  # Sabor novo ganha personagem novo no design system; até lá, aparece o
+  # ícone "sequilho" sobre `lilas-clarinho`.
+  @personagens %{
+    "tradicional" => {"rolinho", "Rolinho, o sequilho Tradicional", "bg-azul-ceu"},
+    "goiabinha" => {"goiabinha", "Goiabinha, o sequilho recheado", "bg-lilas-clarinho"},
+    "chocolate-branco-com-avela" =>
+      {"chocolate-branco-avela", "O sequilho de Chocolate Branco com Avelã", "bg-nuvem"}
+  }
 
   @doc """
-  Cartão do cardápio: foto (ou o motivo "sequilho" enquanto não há foto),
-  nome do sabor, descrição, preço e uma única ação principal.
+  Personagem do sabor: `{arquivo, texto alternativo, classe de fundo}`, ou
+  `nil` se o sabor ainda não tem personagem.
+  """
+  def personagem(slug), do: Map.get(@personagens, slug)
 
-  O produto esgotado continua no cardápio, com etiqueta, foto dessaturada e
-  botão "Avise-me". Espera o produto com a categoria pré-carregada.
+  @doc """
+  Cartão do cardápio: foto ou personagem do sabor, nome, descrição, preço e
+  uma única ação principal.
+
+  O produto esgotado continua no cardápio, com etiqueta, imagem dessaturada e
+  botão "Avise-me".
 
   Enquanto o carrinho (#16) não existe, a ação abre o WhatsApp com o sabor
-  já escrito na mensagem.
+  já escrito na mensagem. O preço é o do pote médio, até os tamanhos do pote
+  (#31) entrarem.
   """
   attr :product, :map, required: true
 
   def product_card(assigns) do
-    assigns = assign(assigns, :esgotado?, assigns.product.stock == 0)
+    personagem = personagem(assigns.product.slug)
+
+    assigns =
+      assigns
+      |> assign(:esgotado?, assigns.product.stock == 0)
+      |> assign(:personagem, personagem)
+      |> assign(:fundo, if(personagem, do: elem(personagem, 2), else: "bg-lilas-clarinho"))
 
     ~H"""
     <article
       id={"produto-#{@product.slug}"}
-      class="flex flex-col overflow-hidden rounded-l bg-polvilho-alto shadow-cartao"
+      class="group flex flex-col overflow-hidden rounded-l bg-nuvem-alto shadow-cartao"
     >
-      <div class={[
-        "relative grid aspect-[16/10] place-items-center sm:aspect-[4/3]",
-        if(@product.featured && !@esgotado?, do: "bg-goiabada-clara", else: "bg-kraft"),
-        @esgotado? && "opacity-80 grayscale-[60%]"
-      ]}>
+      <div class={["relative grid h-40 place-items-center sm:h-52", @fundo]}>
         <img
           :if={@product.image_url}
           src={@product.image_url}
           alt={@product.name}
-          class="h-full w-full object-cover"
+          class={["h-full w-full object-cover", @esgotado? && "opacity-80 grayscale-[60%]"]}
           loading="lazy"
         />
-        <.motivo_sequilho
-          :if={!@product.image_url}
-          variant={if(@product.featured && !@esgotado?, do: "goiabada", else: "kraft")}
-          class="w-3/5"
+        <img
+          :if={!@product.image_url && @personagem}
+          src={"/images/marca/personagens/#{elem(@personagem, 0)}.svg"}
+          alt={elem(@personagem, 1)}
+          class={[
+            "h-24 w-auto transition-transform sm:h-28 duration-300 motion-safe:group-hover:-translate-y-1",
+            @esgotado? && "opacity-60 grayscale"
+          ]}
+          loading="lazy"
+        />
+        <.icone_marca
+          :if={!@product.image_url && !@personagem}
+          name="sequilho"
+          class={["size-16 text-roxo", @esgotado? && "opacity-60"]}
         />
 
         <.etiqueta :if={@esgotado?} variant="esgotado" class="absolute top-3 left-3">
@@ -118,8 +155,8 @@ defmodule DoceriaWeb.UIComponents do
         </.etiqueta>
         <.etiqueta
           :if={!@esgotado? && @product.featured}
-          variant="goiabada"
-          class="absolute top-3 left-3 !bg-polvilho-alto"
+          variant="destaque"
+          class="absolute top-3 left-3 !bg-nuvem-alto"
         >
           Queridinho
         </.etiqueta>
@@ -128,14 +165,17 @@ defmodule DoceriaWeb.UIComponents do
       <div class="flex flex-1 flex-col gap-3 p-4">
         <div class="flex-1 space-y-1">
           <h3 class="titulo-m">{@product.name}</h3>
-          <p :if={@product.description} class="text-[0.9375rem] leading-[1.375rem] text-forno-suave">
+          <p :if={@product.description} class="text-tinta-suave">
             {@product.description}
           </p>
         </div>
 
         <div class="flex items-center justify-between gap-3">
-          <span :if={!@esgotado?} class="preco">{format_brl(@product.price_cents)}</span>
-          <span :if={@esgotado?} class="legenda text-forno-suave">
+          <div :if={!@esgotado?} class="flex flex-col">
+            <span class="preco">{format_brl(@product.price_cents)}</span>
+            <span class="legenda text-tinta-suave">pote médio</span>
+          </div>
+          <span :if={@esgotado?} class="preco">
             Próxima fornada: {StoreInfo.get(:next_batch)}
           </span>
 
@@ -167,42 +207,6 @@ defmodule DoceriaWeb.UIComponents do
   end
 
   @doc """
-  Motivo gráfico da marca: sequilhos (círculo com as três marcas do garfo).
-  Substitui a foto enquanto o produto não tem uma. A variante `goiabada` é
-  a do sabor "Queridinho", sobre fundo `goiabada-clara`.
-  """
-  attr :variant, :string, default: "kraft", values: ~w(kraft goiabada)
-  attr :class, :any, default: nil
-
-  def motivo_sequilho(%{variant: "goiabada"} = assigns) do
-    ~H"""
-    <svg viewBox="0 0 200 110" class={@class} aria-hidden="true">
-      <g stroke-width="3" stroke-linecap="round">
-        <circle cx="70" cy="55" r="34" fill="var(--polvilho-alto)" />
-        <path d="M58 41v28M70 37v36M82 41v28" stroke="var(--goiabada-clara)" />
-        <circle cx="135" cy="62" r="22" fill="var(--goiabada)" />
-        <path d="M127 52v20M135 49v26M143 52v20" stroke="var(--polvilho-alto)" />
-      </g>
-    </svg>
-    """
-  end
-
-  def motivo_sequilho(assigns) do
-    ~H"""
-    <svg viewBox="0 0 200 110" class={@class} aria-hidden="true">
-      <g stroke-width="3" stroke-linecap="round">
-        <circle cx="60" cy="58" r="34" fill="var(--polvilho-alto)" />
-        <path d="M48 44v28M60 40v36M72 44v28" stroke="var(--kraft)" />
-        <circle cx="132" cy="50" r="28" fill="var(--polvilho-alto)" />
-        <path d="M122 38v24M132 34v32M142 38v24" stroke="var(--kraft)" />
-        <circle cx="160" cy="90" r="14" fill="var(--canela)" />
-        <path d="M155 84v12M160 82v16M165 84v12" stroke="var(--polvilho-alto)" />
-      </g>
-    </svg>
-    """
-  end
-
-  @doc """
   Bilhetinho escrito à mão pela Marília (fonte Caveat). Um por página.
 
       <.recado assinatura="— Marília">Asso tudo na minha cozinha.</.recado>
@@ -213,9 +217,9 @@ defmodule DoceriaWeb.UIComponents do
 
   def recado(assigns) do
     ~H"""
-    <figure class={["-rotate-[1.2deg] rounded-m bg-polvilho-alto p-6 shadow-cartao", @class]}>
-      <blockquote class="recado font-medium text-forno">{render_slot(@inner_block)}</blockquote>
-      <figcaption :if={@assinatura} class="recado mt-2 text-right text-[1.75rem] text-goiabada">
+    <figure class={["-rotate-[1.2deg] rounded-m bg-nuvem-alto p-6 shadow-cartao", @class]}>
+      <blockquote class="recado font-medium text-tinta">{render_slot(@inner_block)}</blockquote>
+      <figcaption :if={@assinatura} class="recado mt-2 text-right text-[1.75rem] text-roxo">
         {@assinatura}
       </figcaption>
     </figure>
@@ -224,7 +228,7 @@ defmodule DoceriaWeb.UIComponents do
 
   @doc """
   Assinatura da marca em texto: "Sequilhos" em Fraunces e "da Marília" em
-  Caveat cor de canela. Usada quando a ilustração da logo não cabe.
+  Caveat cor `roxo`. Usada quando a ilustração da logo não cabe.
   """
   attr :size, :string, default: "m", values: ~w(p m)
   attr :class, :any, default: nil
@@ -240,7 +244,7 @@ defmodule DoceriaWeb.UIComponents do
         Sequilhos
       </span>
       <span class={[
-        "-mt-[0.18em] ml-[0.9em] font-recado font-bold text-canela",
+        "-mt-[0.18em] ml-[0.9em] font-recado font-bold text-roxo",
         @size == "m" && "text-[1.625rem]",
         @size == "p" && "text-[1.375rem]"
       ]}>

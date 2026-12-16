@@ -69,14 +69,14 @@ defmodule DoceriaWeb.Layouts do
       |> assign(:account_label, account_label(assigns.current_scope))
 
     ~H"""
-    <header class="sticky top-0 z-40 border-b border-linha bg-polvilho/95 backdrop-blur">
+    <header class="sticky top-0 z-40 border-b border-linha bg-nuvem/95 backdrop-blur">
       <div class="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6 lg:px-8">
         <a href="/" class="shrink-0" aria-label="Sequilhos da Marília, início">
           <img
-            src={~p"/images/marca/logo-horizontal.png"}
+            src={~p"/images/marca/logo-principal.png"}
             alt="Sequilhos da Marília"
-            width="1500"
-            height="440"
+            width="1600"
+            height="560"
             class="logo-claro h-auto w-[180px] sm:w-[220px]"
           />
           <span class="logo-escuro items-center gap-2.5">
@@ -95,7 +95,7 @@ defmodule DoceriaWeb.Layouts do
         <nav class="hidden lg:block" aria-label="Principal">
           <ul class="flex items-center gap-8">
             <li :for={{label, href} <- @nav_links}>
-              <a href={href} class="font-bold text-forno-suave transition hover:text-forno">
+              <a href={href} class="font-bold text-tinta-suave transition hover:text-tinta">
                 {label}
               </a>
             </li>
@@ -107,7 +107,7 @@ defmodule DoceriaWeb.Layouts do
           <a
             href={@account_href}
             id="link-conta"
-            class="hidden font-bold text-forno-suave transition hover:text-forno md:inline"
+            class="hidden font-bold text-tinta-suave transition hover:text-tinta md:inline"
           >
             {@account_label}
           </a>
@@ -139,11 +139,11 @@ defmodule DoceriaWeb.Layouts do
 
   def status_etiqueta(assigns) do
     ~H"""
-    <.etiqueta :if={StoreInfo.get(:orders_open)} variant="erva" class={@class}>
+    <.etiqueta :if={StoreInfo.get(:orders_open)} variant="aviso" class={@class}>
       <span class="sm:hidden">Abertas</span>
       <span class="hidden sm:inline">Encomendas abertas</span>
     </.etiqueta>
-    <.etiqueta :if={!StoreInfo.get(:orders_open)} class={@class}>
+    <.etiqueta :if={!StoreInfo.get(:orders_open)} variant="aviso" class={@class}>
       Próxima fornada: {StoreInfo.get(:next_batch)}
     </.etiqueta>
     """
@@ -155,15 +155,15 @@ defmodule DoceriaWeb.Layouts do
 
   defp site_footer(assigns) do
     ~H"""
-    <footer id="contato" class="bg-kraft text-forno">
+    <footer id="contato" class="bg-lilas-clarinho text-tinta">
       <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
         <div class="space-y-3">
           <.assinatura />
-          <p class="max-w-xs text-forno-suave">{StoreInfo.get(:tagline)}.</p>
+          <p class="max-w-xs text-tinta-suave">{StoreInfo.get(:tagline)}.</p>
         </div>
 
         <div class="space-y-3">
-          <h2 class="rotulo font-sans text-forno-suave">Encomendas</h2>
+          <h2 class="rotulo font-sans text-tinta-suave">Encomendas</h2>
           <ul class="space-y-2">
             <li>{StoreInfo.get(:order_deadline)}.</li>
             <li>
@@ -174,7 +174,7 @@ defmodule DoceriaWeb.Layouts do
         </div>
 
         <div class="space-y-3">
-          <h2 class="rotulo font-sans text-forno-suave">Fale comigo</h2>
+          <h2 class="rotulo font-sans text-tinta-suave">Fale comigo</h2>
           <ul class="space-y-2">
             <li>
               <a href={StoreInfo.whatsapp_url()} class="font-bold underline-offset-4 hover:underline">
@@ -216,11 +216,11 @@ defmodule DoceriaWeb.Layouts do
       </div>
 
       <div class="border-t border-linha">
-        <div class="legenda mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-forno-suave sm:flex-row sm:px-6 lg:px-8">
+        <div class="legenda mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-tinta-suave sm:flex-row sm:px-6 lg:px-8">
           <p>
             © {Date.utc_today().year} {StoreInfo.get(:name)}. Feito à mão em {StoreInfo.get(:city)}.
           </p>
-          <a href="#" class="hover:text-forno">Voltar ao topo ↑</a>
+          <a href="#" class="hover:text-tinta">Voltar ao topo ↑</a>
         </div>
       </div>
     </footer>
