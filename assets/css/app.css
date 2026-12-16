@@ -18,34 +18,35 @@
   themes: false;
 }
 
-/* Design system "Sequilhos da Marília".
-   Dois temas: "claro" (cozinha de dia, padrão) e "escuro" (cozinha à noite),
-   escolhido automaticamente pelo sistema do aparelho. */
+/* Design system "Sequilhos da Marília": azul-clarinho e lilás para o "fofo",
+   roxo para ação e tinta (quase preto, puxado para o roxo) para o texto.
+   Dois temas: "claro" (padrão) e "escuro" ("noite"), escolhido
+   automaticamente pelo sistema do aparelho. */
 @plugin "daisyui/packages/bundle/daisyui-theme" {
   name: "claro";
   default: true;
   prefersdark: false;
   color-scheme: "light";
-  --color-base-100: #fbf5ea; /* polvilho */
-  --color-base-200: #fffdf8; /* polvilho-alto */
-  --color-base-300: #e2d2b8; /* linha */
-  --color-base-content: #3b2a20; /* forno */
-  --color-primary: #a8343a; /* goiabada */
-  --color-primary-content: #fffdf8; /* on-goiabada */
-  --color-secondary: #eadbc0; /* kraft */
-  --color-secondary-content: #3b2a20;
-  --color-accent: #b8722f; /* canela */
-  --color-accent-content: #fffdf8;
-  --color-neutral: #3b2a20; /* forno */
-  --color-neutral-content: #fbf5ea;
-  --color-info: #6b5444;
-  --color-info-content: #fffdf8;
-  --color-success: #4e6b3c; /* erva */
-  --color-success-content: #fffdf8;
-  --color-warning: #b8722f;
-  --color-warning-content: #fffdf8;
-  --color-error: #8e2a30;
-  --color-error-content: #fffdf8;
+  --color-base-100: #faf7fd; /* nuvem */
+  --color-base-200: #fffdfe; /* nuvem-alto */
+  --color-base-300: #ebe5f2; /* linha */
+  --color-base-content: #2f2a47; /* tinta */
+  --color-primary: #6a4c9c; /* roxo */
+  --color-primary-content: #fffdfe; /* on-roxo */
+  --color-secondary: #eee6f8; /* lilas-clarinho */
+  --color-secondary-content: #2f2a47;
+  --color-accent: #dcecf8; /* azul-ceu */
+  --color-accent-content: #2f5f8a;
+  --color-neutral: #2f2a47; /* tinta */
+  --color-neutral-content: #faf7fd;
+  --color-info: #2f5f8a; /* azul-fundo */
+  --color-info-content: #fffdfe;
+  --color-success: #2f5f8a;
+  --color-success-content: #fffdfe;
+  --color-warning: #6a4c9c;
+  --color-warning-content: #fffdfe;
+  --color-error: #a3324a;
+  --color-error-content: #fffdfe;
   --radius-selector: 999px;
   --radius-field: 8px;
   --radius-box: 24px;
@@ -61,26 +62,26 @@
   default: false;
   prefersdark: true;
   color-scheme: "dark";
-  --color-base-100: #231b16;
-  --color-base-200: #2e241e;
-  --color-base-300: #44362c;
-  --color-base-content: #f5eadb;
-  --color-primary: #e8847c;
-  --color-primary-content: #2a1612;
-  --color-secondary: #3d3028;
-  --color-secondary-content: #f5eadb;
-  --color-accent: #d99a5b;
-  --color-accent-content: #2a1612;
-  --color-neutral: #f5eadb;
-  --color-neutral-content: #231b16;
-  --color-info: #cdbba6;
-  --color-info-content: #231b16;
-  --color-success: #9dbb86;
-  --color-success-content: #231b16;
-  --color-warning: #d99a5b;
-  --color-warning-content: #231b16;
-  --color-error: #f09a92;
-  --color-error-content: #2a1612;
+  --color-base-100: #1e1a2c;
+  --color-base-200: #28233a;
+  --color-base-300: #3b3452;
+  --color-base-content: #f2eefa;
+  --color-primary: #c9b6f2;
+  --color-primary-content: #231c38;
+  --color-secondary: #3a3154;
+  --color-secondary-content: #f2eefa;
+  --color-accent: #1f3347;
+  --color-accent-content: #a8d2f2;
+  --color-neutral: #f2eefa;
+  --color-neutral-content: #1e1a2c;
+  --color-info: #a8d2f2;
+  --color-info-content: #1e1a2c;
+  --color-success: #a8d2f2;
+  --color-success-content: #1e1a2c;
+  --color-warning: #c9b6f2;
+  --color-warning-content: #231c38;
+  --color-error: #f0a3b3;
+  --color-error-content: #2a1620;
   --radius-selector: 999px;
   --radius-field: 8px;
   --radius-box: 24px;
@@ -91,61 +92,66 @@
   --noise: 0;
 }
 
-/* Tokens da marca com os nomes do manual (bg-kraft, text-forno-suave...).
-   Use sempre os tokens, nunca hex soltos: eles trocam juntos no tema escuro. */
+/* Tokens da marca com os nomes do manual (bg-nuvem, text-tinta-suave...),
+   copiados do tokens.css do design system. Use sempre os tokens, nunca hex
+   soltos: eles trocam juntos no tema escuro. */
 :root {
-  --polvilho: #fbf5ea;
-  --polvilho-alto: #fffdf8;
-  --kraft: #eadbc0;
-  --linha: #e2d2b8;
-  --linha-forte: #9a7f63;
-  --forno: #3b2a20;
-  --forno-suave: #6b5444;
-  --goiabada: #a8343a;
-  --goiabada-forte: #8e2a30;
-  --on-goiabada: #fffdf8;
-  --goiabada-clara: #f6dcd5;
-  --canela: #b8722f;
-  --erva: #4e6b3c;
-  --erva-clara: #e1ead6;
-  --sombra-cartao: 0 1px 0 rgba(59, 42, 32, 0.06), 0 8px 20px rgba(59, 42, 32, 0.08);
+  --nuvem: #faf7fd;
+  --nuvem-alto: #fffdfe;
+  --lilas-clarinho: #eee6f8;
+  --lilas: #c8b4ea;
+  --roxo: #6a4c9c;
+  --roxo-forte: #563d82;
+  --on-roxo: #fffdfe;
+  --azul-ceu: #dcecf8;
+  --azul: #8bbce3;
+  --azul-fundo: #2f5f8a;
+  --tinta: #2f2a47;
+  --tinta-suave: #645e7e;
+  --linha: #ebe5f2;
+  --linha-forte: #8b81aa;
+  --manteiga: #f3e2b4;
+  --manteiga-borda: #c9a764;
+  --sombra-cartao: 0 1px 0 rgba(47, 42, 71, 0.06), 0 8px 20px rgba(47, 42, 71, 0.08);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="claro"]) {
-    --polvilho: #231b16;
-    --polvilho-alto: #2e241e;
-    --kraft: #3d3028;
-    --linha: #44362c;
-    --linha-forte: #8c7663;
-    --forno: #f5eadb;
-    --forno-suave: #cdbba6;
-    --goiabada: #e8847c;
-    --goiabada-forte: #f09a92;
-    --on-goiabada: #2a1612;
-    --goiabada-clara: #4a2724;
-    --canela: #d99a5b;
-    --erva: #9dbb86;
-    --erva-clara: #2f3b27;
-    --sombra-cartao: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 20px rgba(0, 0, 0, 0.35);
+    --nuvem: #1e1a2c;
+    --nuvem-alto: #28233a;
+    --lilas-clarinho: #3a3154;
+    --lilas: #8d79bd;
+    --roxo: #c9b6f2;
+    --roxo-forte: #dccdfa;
+    --on-roxo: #231c38;
+    --azul-ceu: #1f3347;
+    --azul: #5f97c6;
+    --azul-fundo: #a8d2f2;
+    --tinta: #f2eefa;
+    --tinta-suave: #c4bcd9;
+    --linha: #3b3452;
+    --linha-forte: #8a81a8;
+    --sombra-cartao: 0 1px 0 rgba(0, 0, 0, 0.3), 0 8px 20px rgba(0, 0, 0, 0.4);
   }
 }
 
 @theme inline {
-  --color-polvilho: var(--polvilho);
-  --color-polvilho-alto: var(--polvilho-alto);
-  --color-kraft: var(--kraft);
+  --color-nuvem: var(--nuvem);
+  --color-nuvem-alto: var(--nuvem-alto);
+  --color-lilas-clarinho: var(--lilas-clarinho);
+  --color-lilas: var(--lilas);
+  --color-roxo: var(--roxo);
+  --color-roxo-forte: var(--roxo-forte);
+  --color-on-roxo: var(--on-roxo);
+  --color-azul-ceu: var(--azul-ceu);
+  --color-azul: var(--azul);
+  --color-azul-fundo: var(--azul-fundo);
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
   --color-linha: var(--linha);
   --color-linha-forte: var(--linha-forte);
-  --color-forno: var(--forno);
-  --color-forno-suave: var(--forno-suave);
-  --color-goiabada: var(--goiabada);
-  --color-goiabada-forte: var(--goiabada-forte);
-  --color-on-goiabada: var(--on-goiabada);
-  --color-goiabada-clara: var(--goiabada-clara);
-  --color-canela: var(--canela);
-  --color-erva: var(--erva);
-  --color-erva-clara: var(--erva-clara);
+  --color-manteiga: var(--manteiga);
+  --color-manteiga-borda: var(--manteiga-borda);
   --shadow-cartao: var(--sombra-cartao);
 }
 
@@ -177,7 +183,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--forno);
+    outline: 3px solid var(--tinta);
     outline-offset: 3px;
   }
 }
@@ -209,10 +215,10 @@
   mask: var(--icone) center / contain no-repeat;
 }
 
-/* Logo do topo: no tema claro usa o PNG original (logo-horizontal.png).
-   No tema escuro o nome do PNG (cor forno) sumiria no fundo, então entra a
-   versão "Assinatura" do design system: círculo da Marília + nome em texto,
-   que segue os tokens (nome em creme, "da Marília" em canela). */
+/* Logo do topo: no tema claro usa o PNG original (logo-principal.png).
+   No tema escuro o nome do PNG (cor tinta) sumiria no fundo, então entra a
+   versão "Assinatura" do design system: Rolinho no círculo (favicon) + nome em texto,
+   que segue os tokens (nome em `tinta` e "da Marília" em `roxo`). */
 @utility logo-claro {
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="claro"]) & {
