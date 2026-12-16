@@ -11,7 +11,9 @@ defmodule DoceriaWeb.PageControllerTest do
     assert html =~ "Encomendas abertas"
     assert html =~ "Entrar"
     # rodapé com dados da loja
-    assert html =~ "https://wa.me/5561999990000"
+    assert html =~ "https://wa.me/5561996037363"
+    assert html =~ "sequilhosdamarilia@gmail.com"
+    assert html =~ "CNPJ 36.799.836/0001-45"
     assert html =~ "Pagamento: Pix, cartão de crédito ou cartão de débito."
   end
 
@@ -59,7 +61,7 @@ defmodule DoceriaWeb.PageControllerTest do
       html = conn |> get(~p"/") |> html_response(200)
 
       assert html =~ "Essa fornada acabou"
-      assert html =~ "Próxima fornada: sexta"
+      assert html =~ "Próxima fornada: segunda"
       assert html =~ "Avise-me"
     end
 

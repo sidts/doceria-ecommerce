@@ -219,6 +219,7 @@ defmodule DoceriaWeb.Layouts do
         <div class="legenda mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-tinta-suave sm:flex-row sm:px-6 lg:px-8">
           <p>
             © {Date.utc_today().year} {StoreInfo.get(:name)}. Feito à mão em {StoreInfo.get(:city)}.
+            <span class="block sm:inline">CNPJ {StoreInfo.get(:cnpj)}</span>
           </p>
           <a href="#" class="hover:text-tinta">Voltar ao topo ↑</a>
         </div>

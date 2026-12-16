@@ -24,8 +24,15 @@ upsert_product = fn category, attrs ->
 end
 
 # Sabores do cardápio, na ordem em que aparecem no site (Tradicional,
-# Goiabinha, depois os novos). Preço do pote de 200 g.
-# ATENÇÃO: preços e estoque são de exemplo (base R$ 90,00/kg); confirme antes de publicar.
+# Goiabinha, depois os novos). Preço do pote médio, até os tamanhos do pote
+# (#31) entrarem. Tabela de preços da Marília (dez/2026):
+#
+#   Sabor                       Pequeno         Médio            Grande
+#   Tradicional                 60 g  R$ 5,40   200 g  R$ 18,00   350 g  R$ 31,50
+#   Goiabinha                   80 g  R$ 9,10   220 g  R$ 22,60   370 g  R$ 37,55
+#   Chocolate Branco com Avelã  80 g  R$ 10,00  220 g  R$ 25,10   370 g  R$ 41,80
+#
+# O estoque é de exemplo.
 catalog = %{
   "Sequilhos" => [
     %{
@@ -38,13 +45,13 @@ catalog = %{
     %{
       name: "Goiabinha",
       description: "Sequilho recheado com goiabada. Volta na próxima fornada.",
-      price_cents: 1800,
+      price_cents: 2260,
       stock: 0
     },
     %{
       name: "Chocolate Branco com Avelã",
       description: "Polvilho, chocolate branco e pedacinhos de avelã tostada.",
-      price_cents: 1800,
+      price_cents: 2510,
       stock: 20
     }
   ]
