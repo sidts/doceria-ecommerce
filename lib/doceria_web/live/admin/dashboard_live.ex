@@ -6,6 +6,7 @@ defmodule DoceriaWeb.Admin.DashboardLive do
   use DoceriaWeb, :live_view
 
   alias Doceria.Catalog
+  alias Doceria.Catalog.Product
   alias DoceriaWeb.StoreInfo
 
   @impl true
@@ -96,7 +97,7 @@ defmodule DoceriaWeb.Admin.DashboardLive do
      socket
      |> assign(:page_title, "Painel")
      |> assign(:sabores, length(products))
-     |> assign(:esgotados, Enum.count(products, &(&1.stock == 0)))}
+     |> assign(:esgotados, Enum.count(products, &(not Product.in_stock?(&1))))}
   end
 
   defp first_name(%{name: name}) when is_binary(name) and name != "" do

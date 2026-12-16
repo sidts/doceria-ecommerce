@@ -40,10 +40,12 @@ defmodule DoceriaWeb.Admin.DashboardLiveTest do
     test "conta sabores do cardápio e esgotados", %{conn: conn} do
       product_fixture(%{name: "Tradicional", stock: 10})
       product_fixture(%{name: "Goiabinha", stock: 0})
+      # um tamanho com estoque basta para não contar como esgotado
+      product_fixture(%{name: "Chocolate", variants: three_sizes({0, 0, 3})})
 
       {:ok, lv, _html} = live(conn, ~p"/admin")
 
-      assert has_element?(lv, "#resumo-sabores", "2")
+      assert has_element?(lv, "#resumo-sabores", "3")
       assert has_element?(lv, "#resumo-esgotados", "1")
     end
   end
