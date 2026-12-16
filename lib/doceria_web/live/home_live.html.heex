@@ -27,6 +27,7 @@
         id={dom_id}
         product={product}
         selected={Product.selected_variant(product, @selected[product.id])}
+        href={~p"/sabores/#{product.slug}"}
       />
     </div>
   </section>

@@ -217,7 +217,7 @@ defmodule DoceriaWeb.Layouts do
   end
 
   @nav_links [
-    {"Sabores", "/#sabores"},
+    {"Sabores", "/sabores"},
     {"Como funciona", "/#como-funciona"},
     {"Sobre", "/#sobre"}
   ]

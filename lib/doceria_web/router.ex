@@ -81,6 +81,8 @@ defmodule DoceriaWeb.Router do
     live_session :current_user,
       on_mount: [{DoceriaWeb.UserAuth, :mount_current_scope}] do
       live "/", HomeLive, :index
+      live "/sabores", CatalogLive, :index
+      live "/sabores/:slug", ProductLive, :show
       live "/users/register", UserLive.Registration, :new
       live "/users/log-in", UserLive.Login, :new
       live "/users/confirm/:token", UserLive.Confirmation, :new
