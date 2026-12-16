@@ -43,6 +43,17 @@ defmodule Doceria.AccountsFixtures do
     user
   end
 
+  @doc "Administrador com o e-mail confirmado."
+  def admin_fixture(attrs \\ %{}) do
+    {:ok, admin} =
+      attrs
+      |> user_fixture()
+      |> Accounts.User.role_changeset(%{role: :admin})
+      |> Doceria.Repo.update()
+
+    admin
+  end
+
   def user_scope_fixture, do: user_scope_fixture(user_fixture())
 
   def user_scope_fixture(user), do: Scope.for_user(user)

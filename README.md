@@ -46,6 +46,21 @@ docker compose down              # para o PostgreSQL (os dados ficam no volume)
 docker compose down -v           # para e apaga os dados
 ```
 
+### Administrador
+
+A área administrativa fica em `/admin` e só abre para usuários com papel `admin`.
+
+- **Desenvolvimento:** os seeds criam `admin@example.com` com a senha `polvilho123`.
+- **Criar ou promover um admin:**
+
+  ```bash
+  mix doceria.criar_admin marilia@exemplo.com --nome "Marília"            # gera e mostra a senha
+  mix doceria.criar_admin marilia@exemplo.com --nome "Marília" --senha "…"  # senha escolhida
+  mix doceria.criar_admin cliente@exemplo.com                              # promove conta existente
+  ```
+
+- **Produção (release, sem Mix):** `bin/doceria eval 'Doceria.Release.create_admin("marilia@exemplo.com", "Marília")'`.
+
 ### Variáveis de ambiente
 
 Em desenvolvimento e teste nenhuma variável é necessária. As usadas em produção estão documentadas em [`.env.example`](.env.example).
@@ -106,7 +121,7 @@ Contextos previstos: `Orders` (carrinho e pedidos, #15).
 - Valores em dinheiro são guardados **em centavos** (`price_cents`) e formatados com `<.price cents={...} />`.
 - URLs de produtos e categorias usam **slug**, gerado automaticamente a partir do nome.
 - Dados de contato da loja ficam em `config :doceria, :store` (`config/config.exs`).
-- **Usuário logado**: use `@current_scope.user` (nunca `@current_user`) e passe `current_scope={@current_scope}` para o `<Layouts.app>`. Páginas que exigem login entram no `live_session :require_authenticated_user` do router; páginas abertas, no `live_session :current_user`.
+- **Usuário logado**: use `@current_scope.user` (nunca `@current_user`) e passe `current_scope={@current_scope}` para o `<Layouts.app>`. Páginas que exigem login entram no `live_session :require_authenticated_user` do router; páginas abertas, no `live_session :current_user`. Páginas do painel ficam em `DoceriaWeb.Admin`, no `live_session :require_admin` do scope `/admin`, e usam `<Layouts.admin active={:secao}>`; ao criar uma seção, troque o `nil` dela em `admin_sections/0` (`layouts.ex`) pelo caminho.
 - **Visual**: siga o design system Sequilhos da Marília. Cores só pelos tokens com os nomes do manual (`bg-nuvem`, `text-tinta-suave`, `bg-roxo`, `bg-azul-ceu`, `bg-lilas-clarinho`...), nunca hex soltos, porque eles trocam juntos no tema escuro. `roxo` é a cor de ação (botão principal); `manteiga` e `manteiga-borda` são só para desenhar biscoito. Cada sabor aparece com o seu personagem (`priv/static/images/marca/personagens`). Tipografia: `titulo-xl` a `titulo-s` (Fraunces), `corpo-l`, `preco`, `legenda`, `rotulo` e `recado` (Caveat). Caixa alta só no `rotulo`.
 
 ## Contribuindo

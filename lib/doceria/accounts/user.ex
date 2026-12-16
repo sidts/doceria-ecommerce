@@ -91,6 +91,22 @@ defmodule Doceria.Accounts.User do
     change(user, confirmed_at: DateTime.utc_now(:second))
   end
 
+  @doc """
+  Changeset de um administrador novo, criado pela task `mix doceria.criar_admin`
+  (ou `Doceria.Release.create_admin/2`). Telefone é opcional e a conta já
+  nasce confirmada, porque quem cria é quem administra o servidor.
+  """
+  def admin_changeset(user, attrs) do
+    user
+    |> cast(attrs, [:name, :email, :password])
+    |> validate_required([:name])
+    |> validate_name()
+    |> validate_email([])
+    |> validate_password([])
+    |> put_change(:role, :admin)
+    |> put_change(:confirmed_at, DateTime.utc_now(:second))
+  end
+
   @doc "Changeset restrito ao admin para alterar o papel do usuário."
   def role_changeset(user, attrs) do
     user

@@ -30,6 +30,8 @@ defmodule DoceriaWeb.UserAuth do
   # the reissuing of tokens completely.
   @session_reissue_age_in_days 7
 
+  @admin_only_message "Essa área é só para a administração da loja."
+
   @doc """
   Logs the user in.
 
@@ -253,6 +255,22 @@ defmodule DoceriaWeb.UserAuth do
     end
   end
 
+  # Use depois de `:require_authenticated`: aqui já existe um usuário logado.
+  def on_mount(:require_admin, _params, session, socket) do
+    socket = mount_current_scope(socket, session)
+
+    if admin_scope?(socket.assigns.current_scope) do
+      {:cont, socket}
+    else
+      socket =
+        socket
+        |> Phoenix.LiveView.put_flash(:error, @admin_only_message)
+        |> Phoenix.LiveView.redirect(to: ~p"/")
+
+      {:halt, socket}
+    end
+  end
+
   defp mount_current_scope(socket, session) do
     Phoenix.Component.assign_new(socket, :current_scope, fn ->
       {user, _} =
@@ -286,6 +304,25 @@ defmodule DoceriaWeb.UserAuth do
       |> halt()
     end
   end
+
+  @doc """
+  Plug para a área administrativa: só passa quem tem papel `admin`. Use
+  depois de `require_authenticated_user`, que já manda quem não entrou para
+  o login.
+  """
+  def require_admin_user(conn, _opts) do
+    if admin_scope?(conn.assigns.current_scope) do
+      conn
+    else
+      conn
+      |> put_flash(:error, @admin_only_message)
+      |> redirect(to: ~p"/")
+      |> halt()
+    end
+  end
+
+  defp admin_scope?(%Scope{user: %Accounts.User{} = user}), do: Accounts.admin?(user)
+  defp admin_scope?(_scope), do: false
 
   defp maybe_store_return_to(%{method: "GET"} = conn) do
     put_session(conn, :user_return_to, current_path(conn))
