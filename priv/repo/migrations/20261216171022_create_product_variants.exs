@@ -19,11 +19,12 @@ defmodule Doceria.Repo.Migrations.CreateProductVariants do
 
     create index(:product_variants, [:product_id])
     create unique_index(:product_variants, [:product_id, :weight_grams])
-    create constraint(:product_variants, :variant_price_must_be_positive, check: "price_cents > 0")
 
-    create constraint(:product_variants, :variant_stock_must_not_be_negative,
-             check: "stock >= 0"
+    create constraint(:product_variants, :variant_price_must_be_positive,
+             check: "price_cents > 0"
            )
+
+    create constraint(:product_variants, :variant_stock_must_not_be_negative, check: "stock >= 0")
 
     create constraint(:product_variants, :variant_weight_must_be_positive,
              check: "weight_grams > 0"

@@ -54,9 +54,27 @@ defmodule Doceria.CatalogFixtures do
     {p, m, g} = stocks
 
     [
-      variant_attrs(%{name: "Pequeno", weight_grams: 60, price_cents: 540, stock: p, position: 1}),
-      variant_attrs(%{name: "Médio", weight_grams: 200, price_cents: 1800, stock: m, position: 2}),
-      variant_attrs(%{name: "Grande", weight_grams: 350, price_cents: 3150, stock: g, position: 3})
+      variant_attrs(%{
+        name: "Pequeno",
+        weight_grams: 60,
+        price_cents: 540,
+        stock: p,
+        position: 1
+      }),
+      variant_attrs(%{
+        name: "Médio",
+        weight_grams: 200,
+        price_cents: 1800,
+        stock: m,
+        position: 2
+      }),
+      variant_attrs(%{
+        name: "Grande",
+        weight_grams: 350,
+        price_cents: 3150,
+        stock: g,
+        position: 3
+      })
     ]
   end
 end

@@ -37,7 +37,9 @@ defmodule Doceria.Catalog do
   """
   def list_menu_products do
     Repo.all(
-      from p in active_products(), order_by: [asc: p.inserted_at, asc: p.id], preload: ^product_preloads()
+      from p in active_products(),
+        order_by: [asc: p.inserted_at, asc: p.id],
+        preload: ^product_preloads()
     )
   end
 
