@@ -23,8 +23,10 @@ defmodule DoceriaWeb.UserLive.Login do
           id="aviso-caixa-local"
           class="legenda mb-5 rounded-m bg-kraft p-3 text-forno-suave"
         >
-          Ambiente de desenvolvimento: os e-mails ficam em
-          <.link href="/dev/mailbox" class="underline">/dev/mailbox</.link>.
+          Ambiente de desenvolvimento: os e-mails ficam em <.link
+            href="/dev/mailbox"
+            class="underline"
+          >/dev/mailbox</.link>.
         </div>
 
         <.form

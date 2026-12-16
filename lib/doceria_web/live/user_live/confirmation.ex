@@ -31,8 +31,7 @@ defmodule DoceriaWeb.UserLive.Confirmation do
     {:ok,
      socket
      |> assign(:page_title, "Confirmar e-mail")
-     |> assign(:form, to_form(%{"token" => token}, as: "user")),
-     temporary_assigns: [form: nil]}
+     |> assign(:form, to_form(%{"token" => token}, as: "user")), temporary_assigns: [form: nil]}
   end
 
   @impl true

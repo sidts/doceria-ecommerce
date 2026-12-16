@@ -67,6 +67,7 @@ defmodule DoceriaWeb.UserLive.SettingsTest do
         end)
 
       {:error, redirect} = live(conn, ~p"/users/settings/confirm-email/#{token}")
+
       assert {:live_redirect, %{to: "/users/settings", flash: %{"info" => "E-mail trocado."}}} =
                redirect
 

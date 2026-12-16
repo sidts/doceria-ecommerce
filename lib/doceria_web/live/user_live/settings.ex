@@ -147,7 +147,11 @@ defmodule DoceriaWeb.UserLive.Settings do
         )
 
         {:noreply,
-         put_flash(socket, :info, "Mandei um link para o novo e-mail. Abra para confirmar a troca.")}
+         put_flash(
+           socket,
+           :info,
+           "Mandei um link para o novo e-mail. Abra para confirmar a troca."
+         )}
 
       changeset ->
         {:noreply, assign(socket, :email_form, to_form(changeset, action: :insert))}

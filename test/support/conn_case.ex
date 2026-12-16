@@ -17,6 +17,9 @@ defmodule DoceriaWeb.ConnCase do
 
   use ExUnit.CaseTemplate
 
+  alias Doceria.{Accounts, AccountsFixtures}
+  alias Doceria.Accounts.Scope
+
   using do
     quote do
       # The default endpoint for testing
@@ -45,8 +48,8 @@ defmodule DoceriaWeb.ConnCase do
   test context.
   """
   def register_and_log_in_user(%{conn: conn} = context) do
-    user = Doceria.AccountsFixtures.user_fixture()
-    scope = Doceria.Accounts.Scope.for_user(user)
+    user = AccountsFixtures.user_fixture()
+    scope = Scope.for_user(user)
 
     opts =
       context
@@ -62,7 +65,7 @@ defmodule DoceriaWeb.ConnCase do
   It returns an updated `conn`.
   """
   def log_in_user(conn, user, opts \\ []) do
-    token = Doceria.Accounts.generate_user_session_token(user)
+    token = Accounts.generate_user_session_token(user)
 
     maybe_set_token_authenticated_at(token, opts[:token_authenticated_at])
 
@@ -74,6 +77,6 @@ defmodule DoceriaWeb.ConnCase do
   defp maybe_set_token_authenticated_at(_token, nil), do: nil
 
   defp maybe_set_token_authenticated_at(token, authenticated_at) do
-    Doceria.AccountsFixtures.override_token_authenticated_at(token, authenticated_at)
+    AccountsFixtures.override_token_authenticated_at(token, authenticated_at)
   end
 end

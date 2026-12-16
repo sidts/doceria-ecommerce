@@ -62,8 +62,7 @@ defmodule DoceriaWeb.UserLive.Registration do
         </.form>
 
         <:footer>
-          Já tem conta?
-          <.link navigate={~p"/users/log-in"} class={link_class()}>Entrar</.link>
+          Já tem conta? <.link navigate={~p"/users/log-in"} class={link_class()}>Entrar</.link>
         </:footer>
       </.cartao_conta>
     </Layouts.app>

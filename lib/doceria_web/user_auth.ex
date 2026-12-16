@@ -243,7 +243,10 @@ defmodule DoceriaWeb.UserAuth do
     else
       socket =
         socket
-        |> Phoenix.LiveView.put_flash(:error, "Por segurança, entre de novo para mexer nos seus dados de acesso.")
+        |> Phoenix.LiveView.put_flash(
+          :error,
+          "Por segurança, entre de novo para mexer nos seus dados de acesso."
+        )
         |> Phoenix.LiveView.redirect(to: ~p"/users/log-in")
 
       {:halt, socket}

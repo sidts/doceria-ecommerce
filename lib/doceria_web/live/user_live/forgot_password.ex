@@ -27,8 +27,7 @@ defmodule DoceriaWeb.UserLive.ForgotPassword do
         </.form>
 
         <:footer>
-          Lembrou?
-          <.link navigate={~p"/users/log-in"} class={link_class()}>Entrar</.link>
+          Lembrou? <.link navigate={~p"/users/log-in"} class={link_class()}>Entrar</.link>
         </:footer>
       </.cartao_conta>
     </Layouts.app>

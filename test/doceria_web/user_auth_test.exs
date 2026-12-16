@@ -1,10 +1,10 @@
 defmodule DoceriaWeb.UserAuthTest do
   use DoceriaWeb.ConnCase, async: true
 
-  alias Phoenix.LiveView
   alias Doceria.Accounts
   alias Doceria.Accounts.Scope
   alias DoceriaWeb.UserAuth
+  alias Phoenix.LiveView
 
   import Doceria.AccountsFixtures
 
