@@ -53,6 +53,169 @@ defmodule DoceriaWeb.Layouts do
     """
   end
 
+  @doc """
+  Layout da área administrativa: menu lateral com as seções do painel e o
+  conteúdo à direita. No celular o menu vira uma gaveta, aberta pelo botão
+  do topo.
+
+      <Layouts.admin flash={@flash} current_scope={@current_scope} active={:painel}>
+        <h1>Painel</h1>
+      </Layouts.admin>
+
+  Seções que ainda não existem aparecem no menu como "em breve", para a
+  Marília saber o que está por vir.
+  """
+  attr :flash, :map, required: true
+  attr :current_scope, :map, required: true
+  attr :active, :atom, default: nil, doc: "seção atual do menu (ex.: :painel)"
+  slot :inner_block, required: true
+
+  def admin(assigns) do
+    assigns = assign(assigns, :sections, admin_sections())
+
+    ~H"""
+    <div class="min-h-screen bg-nuvem lg:grid lg:grid-cols-[16rem_1fr]">
+      <%!-- Topo no celular --%>
+      <header class="sticky top-0 z-30 flex items-center justify-between border-b border-linha bg-nuvem/95 px-4 py-3 backdrop-blur lg:hidden">
+        <a href={~p"/admin"} class="flex items-center gap-2" aria-label="Painel, início">
+          <.assinatura size="p" />
+          <.etiqueta variant="destaque">Painel</.etiqueta>
+        </a>
+        <button
+          type="button"
+          id="admin-menu-abrir"
+          class="grid size-11 cursor-pointer place-items-center rounded-full text-tinta transition hover:bg-lilas-clarinho"
+          aria-label="Abrir menu"
+          aria-controls="admin-menu"
+          phx-click={show_admin_menu()}
+        >
+          <.icon name="hero-bars-3" class="size-6" />
+        </button>
+      </header>
+
+      <%!-- Fundo escuro da gaveta no celular --%>
+      <div
+        id="admin-menu-fundo"
+        class="fixed inset-0 z-40 hidden bg-tinta/30 lg:hidden"
+        phx-click={hide_admin_menu()}
+        aria-hidden="true"
+      />
+
+      <aside
+        id="admin-menu"
+        class={[
+          "fixed inset-y-0 left-0 z-50 hidden w-72 flex-col border-r border-linha bg-nuvem-alto p-4",
+          "lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-auto"
+        ]}
+        aria-label="Menu do painel"
+        phx-window-keydown={hide_admin_menu()}
+        phx-key="Escape"
+      >
+        <div class="mb-6 flex items-center justify-between px-2 pt-2">
+          <a href={~p"/admin"} class="flex flex-col gap-1" aria-label="Painel, início">
+            <.assinatura size="p" />
+            <span class="rotulo text-tinta-suave">Painel da loja</span>
+          </a>
+          <button
+            type="button"
+            id="admin-menu-fechar"
+            class="grid size-10 cursor-pointer place-items-center rounded-full text-tinta-suave transition hover:bg-lilas-clarinho lg:hidden"
+            aria-label="Fechar menu"
+            phx-click={hide_admin_menu()}
+          >
+            <.icon name="hero-x-mark" class="size-5" />
+          </button>
+        </div>
+
+        <nav class="flex-1" aria-label="Seções do painel">
+          <ul class="space-y-1">
+            <li :for={{key, label, icon, href} <- @sections}>
+              <.link
+                :if={href}
+                navigate={href}
+                id={"admin-nav-#{key}"}
+                aria-current={@active == key && "page"}
+                class={[
+                  "flex items-center gap-3 rounded-m px-3 py-2.5 font-bold transition-colors",
+                  if(@active == key,
+                    do: "bg-lilas-clarinho text-roxo",
+                    else: "text-tinta-suave hover:bg-nuvem hover:text-tinta"
+                  )
+                ]}
+              >
+                <.icon name={icon} class="size-5 shrink-0" />
+                {label}
+              </.link>
+              <span
+                :if={!href}
+                id={"admin-nav-#{key}"}
+                class="flex cursor-default items-center gap-3 rounded-m px-3 py-2.5 font-bold text-tinta-suave/60"
+              >
+                <.icon name={icon} class="size-5 shrink-0" />
+                {label}
+                <span class="legenda ml-auto font-semibold">em breve</span>
+              </span>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="space-y-1 border-t border-linha pt-4">
+          <p class="truncate px-3 pb-2 text-sm text-tinta-suave">
+            {@current_scope.user.name}
+          </p>
+          <a
+            href={~p"/"}
+            id="admin-ver-loja"
+            class="flex items-center gap-3 rounded-m px-3 py-2.5 font-bold text-tinta-suave transition-colors hover:bg-nuvem hover:text-tinta"
+          >
+            <.icon name="hero-building-storefront" class="size-5" /> Ver a loja
+          </a>
+          <.link
+            href={~p"/users/log-out"}
+            method="delete"
+            id="admin-sair"
+            class="flex items-center gap-3 rounded-m px-3 py-2.5 font-bold text-tinta-suave transition-colors hover:bg-nuvem hover:text-tinta"
+          >
+            <.icon name="hero-arrow-right-start-on-rectangle" class="size-5" /> Sair
+          </.link>
+        </div>
+      </aside>
+
+      <main id="admin-conteudo" class="min-w-0 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+        <div class="mx-auto max-w-5xl">
+          {render_slot(@inner_block)}
+        </div>
+      </main>
+    </div>
+
+    <.flash_group flash={@flash} />
+    """
+  end
+
+  # {chave, rótulo, ícone, caminho (nil = em breve)}
+  defp admin_sections do
+    [
+      {:painel, "Início", "hero-home", ~p"/admin"},
+      {:pedidos, "Pedidos", "hero-shopping-bag", nil},
+      {:produtos, "Produtos", "hero-cake", nil},
+      {:categorias, "Categorias", "hero-tag", nil},
+      {:usuarios, "Usuários", "hero-users", nil}
+    ]
+  end
+
+  # A gaveta abre e fecha trocando classes (e não com JS.show/hide, que
+  # gravam `display` no elemento e esconderiam o menu fixo do computador).
+  defp show_admin_menu do
+    JS.remove_class("hidden", to: "#admin-menu, #admin-menu-fundo")
+    |> JS.add_class("flex", to: "#admin-menu")
+    |> JS.focus_first(to: "#admin-menu")
+  end
+
+  defp hide_admin_menu do
+    JS.add_class("hidden", to: "#admin-menu, #admin-menu-fundo")
+    |> JS.remove_class("flex", to: "#admin-menu")
+  end
+
   @nav_links [
     {"Sabores", "/#sabores"},
     {"Como funciona", "/#como-funciona"},
@@ -112,6 +275,14 @@ defmodule DoceriaWeb.Layouts do
             {@account_label}
           </a>
           <.link
+            :if={admin?(@current_scope)}
+            navigate={~p"/admin"}
+            id="link-painel"
+            class="hidden font-bold text-roxo transition hover:text-roxo-forte md:inline"
+          >
+            Painel
+          </.link>
+          <.link
             :if={logged_in?(@current_scope)}
             href={~p"/users/log-out"}
             method="delete"
@@ -128,6 +299,9 @@ defmodule DoceriaWeb.Layouts do
 
   defp logged_in?(%{user: user}) when not is_nil(user), do: true
   defp logged_in?(_scope), do: false
+
+  defp admin?(%{user: %Doceria.Accounts.User{} = user}), do: Doceria.Accounts.admin?(user)
+  defp admin?(_scope), do: false
 
   defp account_href(scope),
     do: if(logged_in?(scope), do: "/users/settings", else: "/users/log-in")

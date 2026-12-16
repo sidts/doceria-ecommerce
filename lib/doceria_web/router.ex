@@ -45,6 +45,23 @@ defmodule DoceriaWeb.Router do
     end
   end
 
+  ## Área administrativa
+
+  # Exige login (`require_authenticated_user`) e papel admin
+  # (`require_admin_user`). Tem um live_session próprio para que navegar
+  # entre o painel e a loja refaça as checagens de acesso.
+  scope "/admin", DoceriaWeb.Admin do
+    pipe_through [:browser, :require_authenticated_user, :require_admin_user]
+
+    live_session :require_admin,
+      on_mount: [
+        {DoceriaWeb.UserAuth, :require_authenticated},
+        {DoceriaWeb.UserAuth, :require_admin}
+      ] do
+      live "/", DashboardLive, :index
+    end
+  end
+
   ## Conta do cliente
 
   # Rotas que exigem login: o plug e o on_mount mandam quem não entrou para
