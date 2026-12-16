@@ -111,6 +111,7 @@ defmodule DoceriaWeb.CoreComponents do
   attr :class, :any
   attr :variant, :string, default: "primario", values: ~w(primario contorno leve)
   attr :size, :string, default: "md", values: ~w(sm md)
+  attr :wide, :boolean, default: false, doc: "ocupa a largura toda (formulários estreitos)"
   slot :inner_block, required: true
 
   def button(%{rest: rest} = assigns) do
@@ -133,7 +134,8 @@ defmodule DoceriaWeb.CoreComponents do
           "font-extrabold leading-6 no-underline transition-colors",
           "disabled:cursor-not-allowed disabled:opacity-45",
           Map.fetch!(variants, assigns.variant),
-          Map.fetch!(sizes, assigns.size)
+          Map.fetch!(sizes, assigns.size),
+          assigns.wide && "w-full"
         ]
       end)
 
