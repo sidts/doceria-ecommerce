@@ -17,12 +17,6 @@ defmodule DoceriaWeb.Router do
     plug :accepts, ["json"]
   end
 
-  scope "/", DoceriaWeb do
-    pipe_through :browser
-
-    get "/", PageController, :home
-  end
-
   # Other scopes may use custom stacks.
   # scope "/api", DoceriaWeb do
   #   pipe_through :api
@@ -78,7 +72,7 @@ defmodule DoceriaWeb.Router do
     post "/users/update-password", UserSessionController, :update_password
   end
 
-  # Rotas abertas a todos (cadastro, login, links do e-mail). Ficam num
+  # Rotas abertas a todos (cardápio, cadastro, login, links do e-mail). Ficam num
   # live_session com o usuário atual, se houver, para o topo mostrar
   # "Minha conta" a quem já entrou.
   scope "/", DoceriaWeb do
@@ -86,6 +80,7 @@ defmodule DoceriaWeb.Router do
 
     live_session :current_user,
       on_mount: [{DoceriaWeb.UserAuth, :mount_current_scope}] do
+      live "/", HomeLive, :index
       live "/users/register", UserLive.Registration, :new
       live "/users/log-in", UserLive.Login, :new
       live "/users/confirm/:token", UserLive.Confirmation, :new

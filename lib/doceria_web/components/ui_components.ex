@@ -13,6 +13,7 @@ defmodule DoceriaWeb.UIComponents do
 
   import DoceriaWeb.CoreComponents, only: [button: 1]
 
+  alias Doceria.Catalog.{Product, ProductVariant}
   alias DoceriaWeb.StoreInfo
 
   @doc """
@@ -100,30 +101,40 @@ defmodule DoceriaWeb.UIComponents do
   def personagem(slug), do: Map.get(@personagens, slug)
 
   @doc """
-  Cartão do cardápio: foto ou personagem do sabor, nome, descrição, preço e
-  uma única ação principal.
+  Cartão do cardápio: foto ou personagem do sabor, nome, descrição, seletor
+  de tamanho, preço do tamanho escolhido e uma única ação principal.
 
-  O produto esgotado continua no cardápio, com etiqueta, imagem dessaturada e
-  botão "Avise-me".
+  Espera o sabor com `:variants` pré-carregado. `selected` é o tamanho
+  escolhido (sem ele, vale `Product.default_variant/1`, o pote médio). Ao
+  clicar num tamanho, o cartão manda o evento `event` com `produto` e
+  `tamanho`; quem usa o cartão trata o evento e passa o novo `selected`.
 
-  Enquanto o carrinho (#16) não existe, a ação abre o WhatsApp com o sabor
-  já escrito na mensagem. O preço é o do pote médio, até os tamanhos do pote
-  (#31) entrarem.
+  O sabor esgotado (todos os tamanhos sem estoque) continua no cardápio, com
+  etiqueta, imagem dessaturada, a data da próxima fornada e "Avise-me".
+
+  Enquanto o carrinho (#16) não existe, a ação abre o WhatsApp com o sabor e
+  o tamanho já escritos na mensagem.
   """
+  attr :id, :string, default: nil, doc: "id do cartão (padrão: produto-<slug>)"
   attr :product, :map, required: true
+  attr :selected, :map, default: nil, doc: "tamanho escolhido (ProductVariant)"
+  attr :event, :string, default: "selecionar_tamanho"
 
   def product_card(assigns) do
     personagem = personagem(assigns.product.slug)
+    variant = assigns.selected || Product.default_variant(assigns.product)
 
     assigns =
       assigns
-      |> assign(:esgotado?, assigns.product.stock == 0)
+      |> assign(:esgotado?, is_nil(variant) or not Product.in_stock?(assigns.product))
+      |> assign(:variant, variant)
+      |> assign(:card_id, assigns.id || "produto-#{assigns.product.slug}")
       |> assign(:personagem, personagem)
       |> assign(:fundo, if(personagem, do: elem(personagem, 2), else: "bg-lilas-clarinho"))
 
     ~H"""
     <article
-      id={"produto-#{@product.slug}"}
+      id={@card_id}
       class="group flex flex-col overflow-hidden rounded-l bg-nuvem-alto shadow-cartao"
     >
       <div class={["relative grid h-40 place-items-center sm:h-52", @fundo]}>
@@ -170,10 +181,19 @@ defmodule DoceriaWeb.UIComponents do
           </p>
         </div>
 
+        <.seletor_tamanho
+          :if={!@esgotado?}
+          product={@product}
+          selected={@variant}
+          event={@event}
+        />
+
         <div class="flex items-center justify-between gap-3">
           <div :if={!@esgotado?} class="flex flex-col">
-            <span class="preco">{format_brl(@product.price_cents)}</span>
-            <span class="legenda text-tinta-suave">pote médio</span>
+            <span class="preco" id={"#{@card_id}-preco"}>{format_brl(@variant.price_cents)}</span>
+            <span class="legenda text-tinta-suave">
+              pote de {ProductVariant.weight_label(@variant)}
+            </span>
           </div>
           <span :if={@esgotado?} class="preco">
             Próxima fornada: {StoreInfo.get(:next_batch)}
@@ -181,7 +201,11 @@ defmodule DoceriaWeb.UIComponents do
 
           <.button
             :if={!@esgotado?}
-            href={StoreInfo.whatsapp_url("Oi, Marília! Quero encomendar #{@product.name}.")}
+            href={
+              StoreInfo.whatsapp_url(
+                "Oi, Marília! Quero encomendar #{@product.name} (pote de #{ProductVariant.weight_label(@variant)})."
+              )
+            }
             target="_blank"
             rel="noopener"
             size="sm"
@@ -203,6 +227,62 @@ defmodule DoceriaWeb.UIComponents do
         </div>
       </div>
     </article>
+    """
+  end
+
+  @doc """
+  Seletor de tamanho do pote (design system: SeletorTamanho): os tamanhos
+  ativos do sabor lado a lado, o escolhido com contorno `roxo` e fundo
+  `lilas-clarinho`. Tamanho sem estoque fica desativado, com "acabou".
+
+      <.seletor_tamanho product={@product} selected={@variant} />
+  """
+  attr :product, :map, required: true
+  attr :selected, :map, required: true
+  attr :event, :string, default: "selecionar_tamanho"
+
+  def seletor_tamanho(assigns) do
+    assigns = assign(assigns, :variants, Product.active_variants(assigns.product))
+
+    ~H"""
+    <div
+      role="group"
+      aria-label={"Tamanho do pote de #{@product.name}"}
+      id={"tamanhos-#{@product.slug}"}
+      class="flex gap-2"
+    >
+      <button
+        :for={variant <- @variants}
+        type="button"
+        id={"tamanho-#{@product.slug}-#{variant.weight_grams}"}
+        aria-pressed={to_string(variant.id == @selected.id)}
+        disabled={!ProductVariant.in_stock?(variant)}
+        phx-click={@event}
+        phx-value-produto={@product.id}
+        phx-value-tamanho={variant.id}
+        class={[
+          "flex min-h-12 min-w-16 flex-1 flex-col items-center justify-center rounded-m border-2 px-3 py-1.5 transition-colors",
+          "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tinta",
+          cond do
+            variant.id == @selected.id ->
+              "border-roxo bg-lilas-clarinho"
+
+            ProductVariant.in_stock?(variant) ->
+              "cursor-pointer border-linha-forte bg-nuvem-alto hover:border-roxo"
+
+            true ->
+              "cursor-not-allowed border-linha bg-nuvem-alto text-tinta-suave"
+          end
+        ]}
+      >
+        <b class="text-[0.9375rem] leading-5 font-extrabold">
+          {ProductVariant.weight_label(variant)}
+        </b>
+        <small :if={!ProductVariant.in_stock?(variant)} class="text-xs leading-4 font-semibold">
+          acabou
+        </small>
+      </button>
+    </div>
     """
   end
 

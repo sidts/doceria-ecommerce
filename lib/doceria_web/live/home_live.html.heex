@@ -12,14 +12,23 @@
   <section id="sabores" class="mx-auto max-w-6xl scroll-mt-24 px-4 pb-12 sm:px-6 lg:px-8">
     <h2 class="titulo-l mb-6 text-center sm:mb-8">Sabores</h2>
     <div
-      :if={@products != []}
+      id="sabores-lista"
+      phx-update="stream"
       class="mx-auto grid max-w-sm gap-6 sm:max-w-none sm:grid-cols-2 lg:grid-cols-3"
     >
-      <.product_card :for={product <- @products} product={product} />
+      <p
+        id="sabores-vazio"
+        class="corpo-l col-span-full hidden text-center text-tinta-suave only:block"
+      >
+        Estou preparando a próxima fornada. Volta logo.
+      </p>
+      <.product_card
+        :for={{dom_id, product} <- @streams.products}
+        id={dom_id}
+        product={product}
+        selected={Product.selected_variant(product, @selected[product.id])}
+      />
     </div>
-    <p :if={@products == []} class="corpo-l text-center text-tinta-suave">
-      Estou preparando a próxima fornada. Volta logo.
-    </p>
   </section>
 
   <%!-- Como funciona --%>
