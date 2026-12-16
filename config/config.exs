@@ -7,6 +7,19 @@
 # General application configuration
 import Config
 
+config :doceria, :scopes,
+  user: [
+    default: true,
+    module: Doceria.Accounts.Scope,
+    assign_key: :current_scope,
+    access_path: [:user, :id],
+    schema_key: :user_id,
+    schema_type: :id,
+    schema_table: :users,
+    test_data_fixture: Doceria.AccountsFixtures,
+    test_setup_helper: :register_and_log_in_user
+  ]
+
 config :doceria,
   ecto_repos: [Doceria.Repo],
   generators: [timestamp_type: :utc_datetime]
@@ -26,6 +39,10 @@ config :doceria, :store,
   order_deadline: "Encomendas até quarta para a fornada de sexta",
   # Formas de pagamento exibidas no site, em texto (sem bandeiras), na ordem
   payment_methods: ["Pix", "cartão de crédito", "cartão de débito"]
+
+# O site é em português: mensagens de erro dos formulários vêm de
+# priv/gettext/pt_BR/LC_MESSAGES/errors.po
+config :doceria, DoceriaWeb.Gettext, default_locale: "pt_BR"
 
 # Configure the endpoint
 config :doceria, DoceriaWeb.Endpoint,

@@ -1,5 +1,8 @@
 import Config
 
+# Só nos testes: hash de senha mais leve, para a suíte rodar rápido
+config :bcrypt_elixir, :log_rounds, 1
+
 # Configure your database
 #
 # The MIX_TEST_PARTITION environment variable can be used
