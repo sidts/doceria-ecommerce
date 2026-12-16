@@ -1,21 +1,27 @@
 # Imagens da marca
 
-Arquivos do design system **Sequilhos da Marília** (Assets › Logos e Assets › Icones),
-com os mesmos nomes do manual. Não edite nem recolora os logos.
+Arquivos do design system **Sequilhos da Marília** (Assets › Logos, Personagens e Icones),
+com os mesmos nomes do manual. Não edite nem recolora os logos e os personagens.
 
 | Arquivo | Onde aparece no site |
 |---|---|
-| `logo-horizontal.png` (1500 × 440) | topo do site |
+| `logo-principal.png` (1600 × 560) | topo do site (tema claro) |
 | `logo-perfil.png` (1080 × 1080) | original; o site usa a versão reduzida abaixo |
-| `favicon-192.png` (192 × 192) | favicon e ícone do celular, gerado a partir do `logo-perfil.png` |
-| `personagem.png` (790 × 1224) | seção "Sobre" ("Oi, eu sou a Marília") |
-| `logo-selo.png` (640 × 640) | seção "Sobre", sobre a personagem |
-| `logo-assinatura.png` (900 × 420) | não usado: o rodapé desenha a assinatura em texto (`<.assinatura>`) |
-| `logo-principal.png` (1080 × 1080) | não usado por enquanto |
-| `icones/sequilho.svg` | passo "Escolha" |
+| `favicon-192.png` (192 × 192) | favicon, ícone do celular e topo no tema escuro; gerado a partir do `logo-perfil.png` |
+| `logo-selo.png` (1080 × 1080) | seção "Sobre" |
+| `logo-vertical.png` (1000 × 1000) | não usado por enquanto (espaços quadrados) |
+| `logo-assinatura.png` (1040 × 440) | não usado: o rodapé desenha a assinatura em texto (`<.assinatura>`) |
+| `personagens/rolinho.svg` | cartão do Tradicional |
+| `personagens/goiabinha.svg` | cartão da Goiabinha |
+| `personagens/chocolate-branco-avela.svg` | cartão do Chocolate Branco com Avelã |
+| `icones/sequilho.svg` | passo "Escolha" e telas de conta |
 | `icones/sacola.svg` | passo "Encomende" |
 | `icones/entrega.svg` | passo "Retire ou receba" |
-| `icones/pote.svg`, `icones/carinho.svg` | não usados por enquanto |
+| `icones/carinho.svg` | telas de cadastro e senha |
+| `icones/pote.svg` | não usado por enquanto |
+
+Os personagens ficam em SVG (1 a 2 KB cada, nítidos em qualquer tela). Os PNGs dos
+personagens, para gráfica e redes, ficam no design system.
 
 Os ícones são aplicados como máscara CSS (`<.icone_marca>`, utilitário `icone-marca`) e
 pintados com a cor do texto, por isso funcionam também no tema escuro.
