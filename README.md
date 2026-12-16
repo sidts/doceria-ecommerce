@@ -34,6 +34,8 @@ mix phx.server         # http://localhost:4000
 
 Para rodar com um console interativo: `iex -S mix phx.server`.
 
+Em desenvolvimento os e-mails (confirmação de conta, recuperação de senha) não são enviados: ficam na caixa local em http://localhost:4000/dev/mailbox.
+
 ### Banco de dados
 
 ```bash
@@ -93,7 +95,7 @@ O código de negócio fica em [contextos do Phoenix](https://hexdocs.pm/phoenix/
 
 | Contexto | Responsabilidade | Tabelas |
 |---|---|---|
-| `Doceria.Accounts` | usuários, papéis (`customer` / `admin`) e, a partir do #5, autenticação | `users` |
+| `Doceria.Accounts` | usuários, papéis (`customer` / `admin`), cadastro, login, confirmação de e-mail e recuperação de senha | `users`, `users_tokens` |
 | `Doceria.Catalog` | categorias, produtos, estoque e destaques | `categories`, `products` |
 | `Doceria.Payments` | cartões salvos (só o token do gateway) | `payment_methods` |
 
@@ -104,6 +106,7 @@ Contextos previstos: `Orders` (carrinho e pedidos, #15).
 - Valores em dinheiro são guardados **em centavos** (`price_cents`) e formatados com `<.price cents={...} />`.
 - URLs de produtos e categorias usam **slug**, gerado automaticamente a partir do nome.
 - Dados de contato da loja ficam em `config :doceria, :store` (`config/config.exs`).
+- **Usuário logado**: use `@current_scope.user` (nunca `@current_user`) e passe `current_scope={@current_scope}` para o `<Layouts.app>`. Páginas que exigem login entram no `live_session :require_authenticated_user` do router; páginas abertas, no `live_session :current_user`.
 - **Visual**: siga o design system Sequilhos da Marília. Cores só pelos tokens com os nomes do manual (`bg-kraft`, `text-forno-suave`, `bg-goiabada`...), nunca hex soltos, porque eles trocam juntos no tema escuro. Tipografia: `titulo-xl` a `titulo-s` (Fraunces), `corpo-l`, `preco`, `legenda`, `rotulo` e `recado` (Caveat). Caixa alta só no `rotulo`.
 
 ## Contribuindo

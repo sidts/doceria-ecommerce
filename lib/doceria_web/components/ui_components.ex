@@ -270,6 +270,52 @@ defmodule DoceriaWeb.UIComponents do
   end
 
   @doc """
+  Classes de link de texto da marca (negrito, goiabada, sublinha no hover).
+
+      <.link navigate={~p"/users/log-in"} class={link_class()}>Entrar</.link>
+  """
+  def link_class, do: "font-bold text-goiabada underline-offset-4 hover:underline"
+
+  @doc """
+  Cartão das telas de conta (cadastro, login, senha): coluna estreita e
+  centralizada, com ícone da marca, título e texto de apoio.
+
+      <.cartao_conta id="login" title="Entrar" icon="carinho">
+        <:subtitle>Que bom te ver de novo.</:subtitle>
+        <.form ...>...</.form>
+        <:footer>Ainda não tem conta? ...</:footer>
+      </.cartao_conta>
+  """
+  attr :id, :string, required: true
+  attr :title, :string, required: true
+  attr :icon, :string, default: "sequilho", values: ~w(sequilho sacola pote carinho entrega)
+  slot :subtitle
+  slot :inner_block, required: true
+  slot :footer
+
+  def cartao_conta(assigns) do
+    ~H"""
+    <section id={@id} class="mx-auto w-full max-w-md px-4 py-10 sm:py-16">
+      <div class="rounded-l border border-linha bg-polvilho-alto p-6 shadow-cartao sm:p-8">
+        <header class="mb-6 space-y-3 text-center">
+          <span class="mx-auto flex size-14 items-center justify-center rounded-full bg-kraft text-goiabada">
+            <.icone_marca name={@icon} class="size-7" />
+          </span>
+          <h1 class="titulo-m">{@title}</h1>
+          <p :if={@subtitle != []} class="text-forno-suave">{render_slot(@subtitle)}</p>
+        </header>
+
+        {render_slot(@inner_block)}
+      </div>
+
+      <div :if={@footer != []} class="mt-6 text-center text-forno-suave">
+        {render_slot(@footer)}
+      </div>
+    </section>
+    """
+  end
+
+  @doc """
   Formata um valor em centavos como moeda brasileira.
 
       <.price cents={1800} />  <!-- R$ 18,00 -->

@@ -45,6 +45,7 @@ defmodule DoceriaWeb.Layouts do
       <.site_footer
         account_href={account_href(@current_scope)}
         account_label={account_label(@current_scope)}
+        logged_in={logged_in?(@current_scope)}
       />
     </div>
 
@@ -105,10 +106,20 @@ defmodule DoceriaWeb.Layouts do
           <.status_etiqueta />
           <a
             href={@account_href}
+            id="link-conta"
             class="hidden font-bold text-forno-suave transition hover:text-forno md:inline"
           >
             {@account_label}
           </a>
+          <.link
+            :if={logged_in?(@current_scope)}
+            href={~p"/users/log-out"}
+            method="delete"
+            id="link-sair"
+            class="hidden text-forno-suave transition hover:text-forno md:inline"
+          >
+            Sair
+          </.link>
         </div>
       </div>
     </header>
@@ -140,6 +151,7 @@ defmodule DoceriaWeb.Layouts do
 
   attr :account_href, :string, required: true
   attr :account_label, :string, required: true
+  attr :logged_in, :boolean, default: false
 
   defp site_footer(assigns) do
     ~H"""
@@ -189,6 +201,15 @@ defmodule DoceriaWeb.Layouts do
               <a href={@account_href} class="underline-offset-4 hover:underline">
                 {@account_label}
               </a>
+            </li>
+            <li :if={@logged_in} class="md:hidden">
+              <.link
+                href={~p"/users/log-out"}
+                method="delete"
+                class="underline-offset-4 hover:underline"
+              >
+                Sair
+              </.link>
             </li>
           </ul>
         </div>
