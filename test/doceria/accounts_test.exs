@@ -200,6 +200,53 @@ defmodule Doceria.AccountsTest do
     end
   end
 
+  describe "create_or_promote_admin/1" do
+    test "promove conta existente e confirma o e-mail" do
+      user = unconfirmed_user_fixture()
+
+      assert {:ok, :promoted, admin} =
+               Accounts.create_or_promote_admin(%{email: " #{user.email} ", name: "Outro"})
+
+      assert admin.id == user.id
+      assert admin.role == :admin
+      assert admin.confirmed_at
+      assert admin.name == user.name
+    end
+
+    test "cria admin confirmado, com a senha informada" do
+      email = unique_user_email()
+
+      assert {:ok, :created, admin, "senha do admin"} =
+               Accounts.create_or_promote_admin(%{
+                 email: email,
+                 name: "Marília",
+                 password: "senha do admin"
+               })
+
+      assert admin.role == :admin
+      assert admin.confirmed_at
+      assert Accounts.get_user_by_email_and_password(email, "senha do admin")
+    end
+
+    test "gera uma senha quando nenhuma é informada" do
+      email = unique_user_email()
+
+      assert {:ok, :created, _admin, password} =
+               Accounts.create_or_promote_admin(%{email: email, name: "Marília"})
+
+      assert String.length(password) >= 16
+      assert Accounts.get_user_by_email_and_password(email, password)
+    end
+
+    test "valida os dados do admin novo" do
+      assert {:error, changeset} =
+               Accounts.create_or_promote_admin(%{email: "sem arroba", name: ""})
+
+      assert "deve ser um e-mail válido" in errors_on(changeset).email
+      assert "can't be blank" in errors_on(changeset).name
+    end
+  end
+
   describe "sudo_mode?/2" do
     test "considera o horário do último login" do
       now = DateTime.utc_now()

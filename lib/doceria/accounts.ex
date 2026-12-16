@@ -29,6 +29,53 @@ defmodule Doceria.Accounts do
   @doc "Diz se a pessoa já confirmou o e-mail."
   def confirmed?(%User{confirmed_at: confirmed_at}), do: not is_nil(confirmed_at)
 
+  ## Administradores
+
+  @doc """
+  Garante um administrador com o e-mail dado.
+
+    * Se já existe conta com o e-mail, ela vira admin (e fica confirmada).
+    * Se não existe, cria a conta de admin. Sem `:password`, gera uma senha
+      aleatória, que volta no resultado para ser repassada à pessoa.
+
+  Retorna `{:ok, :promoted, user}`, `{:ok, :created, user, senha}` ou
+  `{:error, changeset}`.
+  """
+  def create_or_promote_admin(%{email: email} = attrs) when is_binary(email) do
+    case get_user_by_email(String.trim(email)) do
+      %User{} = user -> promote_to_admin(user)
+      nil -> create_admin(attrs)
+    end
+  end
+
+  defp promote_to_admin(user) do
+    user
+    |> User.role_changeset(%{role: :admin})
+    |> confirm_if_needed()
+    |> Repo.update()
+    |> case do
+      {:ok, user} -> {:ok, :promoted, user}
+      error -> error
+    end
+  end
+
+  defp create_admin(attrs) do
+    password = Map.get(attrs, :password) || generate_password()
+
+    %User{}
+    |> User.admin_changeset(Map.put(attrs, :password, password))
+    |> Repo.insert()
+    |> case do
+      {:ok, user} -> {:ok, :created, user, password}
+      error -> error
+    end
+  end
+
+  # 16 caracteres fáceis de digitar (sem padding nem símbolos ambíguos)
+  defp generate_password do
+    :crypto.strong_rand_bytes(12) |> Base.url_encode64(padding: false)
+  end
+
   ## Cadastro
 
   @doc """
