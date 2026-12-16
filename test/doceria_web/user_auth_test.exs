@@ -325,6 +325,65 @@ defmodule DoceriaWeb.UserAuthTest do
     end
   end
 
+  describe "on_mount :require_admin" do
+    defp mount_admin(conn, user) do
+      user_token = Accounts.generate_user_session_token(user)
+      session = conn |> put_session(:user_token, user_token) |> get_session()
+
+      socket = %LiveView.Socket{
+        endpoint: DoceriaWeb.Endpoint,
+        assigns: %{__changed__: %{}, flash: %{}}
+      }
+
+      UserAuth.on_mount(:require_admin, %{}, session, socket)
+    end
+
+    test "deixa passar admin", %{conn: conn} do
+      assert {:cont, _socket} = mount_admin(conn, admin_fixture())
+    end
+
+    test "manda cliente para a página inicial", %{conn: conn, user: user} do
+      assert {:halt, socket} = mount_admin(conn, user)
+      assert {:redirect, %{to: "/"}} = socket.redirected
+      assert socket.assigns.flash["error"] == "Essa área é só para a administração da loja."
+    end
+  end
+
+  describe "require_admin_user/2" do
+    test "deixa passar admin", %{conn: conn} do
+      admin = admin_fixture()
+
+      conn =
+        conn
+        |> assign(:current_scope, Scope.for_user(admin))
+        |> UserAuth.require_admin_user([])
+
+      refute conn.halted
+    end
+
+    test "barra cliente", %{conn: conn, user: user} do
+      conn =
+        conn
+        |> fetch_flash()
+        |> assign(:current_scope, Scope.for_user(user))
+        |> UserAuth.require_admin_user([])
+
+      assert conn.halted
+      assert redirected_to(conn) == ~p"/"
+      assert Phoenix.Flash.get(conn.assigns.flash, :error) =~ "só para a administração"
+    end
+
+    test "barra quem não entrou", %{conn: conn} do
+      conn =
+        conn
+        |> fetch_flash()
+        |> assign(:current_scope, Scope.for_user(nil))
+        |> UserAuth.require_admin_user([])
+
+      assert conn.halted
+    end
+  end
+
   describe "require_authenticated_user/2" do
     setup %{conn: conn} do
       %{conn: UserAuth.fetch_current_scope_for_user(conn, [])}

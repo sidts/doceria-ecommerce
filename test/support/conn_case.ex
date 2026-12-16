@@ -60,6 +60,16 @@ defmodule DoceriaWeb.ConnCase do
   end
 
   @doc """
+  Cria um administrador e entra com ele.
+
+      setup :register_and_log_in_admin
+  """
+  def register_and_log_in_admin(%{conn: conn}) do
+    admin = AccountsFixtures.admin_fixture()
+    %{conn: log_in_user(conn, admin), user: admin, scope: Scope.for_user(admin)}
+  end
+
+  @doc """
   Logs the given `user` into the `conn`.
 
   It returns an updated `conn`.
