@@ -14,11 +14,10 @@ com os mesmos nomes do manual. Não edite nem recolora os logos e os personagens
 | `personagens/rolinho.svg` | cartão do Tradicional |
 | `personagens/goiabinha.svg` | cartão da Goiabinha |
 | `personagens/chocolate-branco-avela.svg` | cartão do Chocolate Branco com Avelã |
-| `icones/sequilho.svg` | passo "Escolha" e telas de conta |
+| `icones/sequilho.svg` | passo "Escolha" e cartão de sabor sem personagem |
 | `icones/sacola.svg` | passo "Encomende" |
 | `icones/entrega.svg` | passo "Retire ou receba" |
-| `icones/carinho.svg` | telas de cadastro e senha |
-| `icones/pote.svg` | não usado por enquanto |
+| `icones/carinho.svg`, `icones/pote.svg` | não usados por enquanto |
 
 Os personagens ficam em SVG (1 a 2 KB cada, nítidos em qualquer tela). Os PNGs dos
 personagens, para gráfica e redes, ficam no design system.
