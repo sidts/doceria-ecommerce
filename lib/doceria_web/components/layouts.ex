@@ -116,7 +116,7 @@ defmodule DoceriaWeb.Layouts do
             href={~p"/users/log-out"}
             method="delete"
             id="link-sair"
-            class="hidden text-forno-suave transition hover:text-forno md:inline"
+            class="hidden text-tinta-suave transition hover:text-tinta md:inline"
           >
             Sair
           </.link>

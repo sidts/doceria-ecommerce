@@ -21,7 +21,7 @@ defmodule DoceriaWeb.UserLive.Login do
         <div
           :if={local_mail_adapter?()}
           id="aviso-caixa-local"
-          class="legenda mb-5 rounded-m bg-kraft p-3 text-forno-suave"
+          class="legenda mb-5 rounded-m bg-azul-ceu p-3 text-tinta-suave"
         >
           Ambiente de desenvolvimento: os e-mails ficam em <.link
             href="/dev/mailbox"

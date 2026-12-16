@@ -274,11 +274,11 @@ defmodule DoceriaWeb.UIComponents do
   end
 
   @doc """
-  Classes de link de texto da marca (negrito, goiabada, sublinha no hover).
+  Classes de link de texto da marca (negrito, `azul-fundo`, sublinha no hover).
 
       <.link navigate={~p"/users/log-in"} class={link_class()}>Entrar</.link>
   """
-  def link_class, do: "font-bold text-goiabada underline-offset-4 hover:underline"
+  def link_class, do: "font-bold text-azul-fundo underline-offset-4 hover:underline"
 
   @doc """
   Cartão das telas de conta (cadastro, login, senha): coluna estreita e
@@ -300,19 +300,19 @@ defmodule DoceriaWeb.UIComponents do
   def cartao_conta(assigns) do
     ~H"""
     <section id={@id} class="mx-auto w-full max-w-md px-4 py-10 sm:py-16">
-      <div class="rounded-l border border-linha bg-polvilho-alto p-6 shadow-cartao sm:p-8">
+      <div class="rounded-l border border-linha bg-nuvem-alto p-6 shadow-cartao sm:p-8">
         <header class="mb-6 space-y-3 text-center">
-          <span class="mx-auto flex size-14 items-center justify-center rounded-full bg-kraft text-goiabada">
+          <span class="mx-auto flex size-14 items-center justify-center rounded-full bg-lilas-clarinho text-roxo">
             <.icone_marca name={@icon} class="size-7" />
           </span>
           <h1 class="titulo-m">{@title}</h1>
-          <p :if={@subtitle != []} class="text-forno-suave">{render_slot(@subtitle)}</p>
+          <p :if={@subtitle != []} class="text-tinta-suave">{render_slot(@subtitle)}</p>
         </header>
 
         {render_slot(@inner_block)}
       </div>
 
-      <div :if={@footer != []} class="mt-6 text-center text-forno-suave">
+      <div :if={@footer != []} class="mt-6 text-center text-tinta-suave">
         {render_slot(@footer)}
       </div>
     </section>
