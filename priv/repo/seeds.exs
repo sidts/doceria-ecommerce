@@ -65,3 +65,19 @@ end
 IO.puts(
   "Seeds: #{Repo.aggregate(Category, :count)} categorias, #{Repo.aggregate(Product, :count)} produtos."
 )
+
+# Administrador de exemplo, só em desenvolvimento. Em produção, crie o
+# administrador com `mix doceria.criar_admin` ou `Doceria.Release.create_admin/3`.
+if Mix.env() == :dev do
+  case Doceria.Accounts.create_or_promote_admin(%{
+         email: "admin@example.com",
+         name: "Admin de desenvolvimento",
+         password: "polvilho123"
+       }) do
+    {:ok, :created, _user, _password} ->
+      IO.puts("Seeds: admin@example.com criado (senha polvilho123).")
+
+    {:ok, :promoted, _user} ->
+      IO.puts("Seeds: admin@example.com já existe e é admin.")
+  end
+end
