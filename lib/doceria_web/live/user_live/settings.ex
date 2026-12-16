@@ -18,12 +18,12 @@ defmodule DoceriaWeb.UserLive.Settings do
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <section id="dados-de-acesso" class="mx-auto w-full max-w-xl space-y-6 px-4 py-10 sm:py-16">
         <header class="space-y-2 text-center">
-          <p class="rotulo text-forno-suave">Minha conta</p>
+          <p class="rotulo text-tinta-suave">Minha conta</p>
           <h1 class="titulo-l">Oi, {first_name(@current_scope.user)}!</h1>
-          <p class="text-forno-suave">Aqui você troca o e-mail e a senha da sua conta.</p>
+          <p class="text-tinta-suave">Aqui você troca o e-mail e a senha da sua conta.</p>
         </header>
 
-        <div class="rounded-l border border-linha bg-polvilho-alto p-6 shadow-cartao sm:p-8">
+        <div class="rounded-l border border-linha bg-nuvem-alto p-6 shadow-cartao sm:p-8">
           <h2 class="titulo-s mb-4">E-mail</h2>
           <.form
             for={@email_form}
@@ -46,7 +46,7 @@ defmodule DoceriaWeb.UserLive.Settings do
           </.form>
         </div>
 
-        <div class="rounded-l border border-linha bg-polvilho-alto p-6 shadow-cartao sm:p-8">
+        <div class="rounded-l border border-linha bg-nuvem-alto p-6 shadow-cartao sm:p-8">
           <h2 class="titulo-s mb-4">Senha</h2>
           <.form
             for={@password_form}

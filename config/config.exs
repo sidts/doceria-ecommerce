@@ -29,14 +29,15 @@ config :doceria,
 config :doceria, :store,
   name: "Sequilhos da Marília",
   tagline: "Biscoitinhos de polvilho feitos à mão em Brasília",
-  whatsapp: "(61) 99999-0000",
-  email: "contato@sequilhosdamarilia.com.br",
+  whatsapp: "(61) 99603-7363",
+  email: "sequilhosdamarilia@gmail.com",
   instagram: "sequilhosdamarilia",
+  cnpj: "36.799.836/0001-45",
   city: "Brasília, DF",
   # Status do topo: true mostra "Encomendas abertas"; false mostra a próxima fornada
   orders_open: true,
-  next_batch: "sexta",
-  order_deadline: "Encomendas até quarta para a fornada de sexta",
+  next_batch: "segunda",
+  order_deadline: "Fornadas para entregas às segundas-feiras",
   # Formas de pagamento exibidas no site, em texto (sem bandeiras), na ordem
   payment_methods: ["Pix", "cartão de crédito", "cartão de débito"]
 

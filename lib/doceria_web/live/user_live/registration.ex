@@ -52,7 +52,7 @@ defmodule DoceriaWeb.UserLive.Registration do
             minlength={User.password_min()}
             required
           />
-          <p class="legenda -mt-1 mb-4 text-forno-suave">
+          <p class="legenda -mt-1 mb-4 text-tinta-suave">
             Pelo menos {User.password_min()} caracteres.
           </p>
 

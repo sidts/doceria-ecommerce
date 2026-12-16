@@ -99,9 +99,9 @@ defmodule DoceriaWeb.CoreComponents do
 
   Variantes do design system (botões em pílula, texto curto, sempre um verbo):
 
-    * `primario` (padrão): goiabada. Uma vez por tela ou por cartão.
-    * `contorno`: contorno cor de forno, para ações secundárias.
-    * `leve`: fundo kraft, para contato e ações de apoio.
+    * `primario` (padrão): `roxo`. Uma vez por tela ou por cartão.
+    * `contorno`: contorno `tinta`, para ações secundárias.
+    * `leve`: fundo `azul-ceu`, para contato e ações de apoio.
 
   Tamanhos: `md` (padrão, 44 px de altura mínima de toque) e `sm` (dentro de cartões).
   """
@@ -117,9 +117,9 @@ defmodule DoceriaWeb.CoreComponents do
   def button(%{rest: rest} = assigns) do
     variants = %{
       "primario" =>
-        "border-goiabada bg-goiabada text-on-goiabada hover:border-goiabada-forte hover:bg-goiabada-forte",
-      "contorno" => "border-forno bg-transparent text-forno hover:bg-kraft",
-      "leve" => "border-kraft bg-kraft text-forno hover:border-linha hover:bg-linha"
+        "border-roxo bg-roxo text-on-roxo hover:border-roxo-forte hover:bg-roxo-forte",
+      "contorno" => "border-tinta bg-transparent text-tinta hover:bg-lilas-clarinho",
+      "leve" => "border-azul-ceu bg-azul-ceu text-tinta hover:border-azul"
     }
 
     sizes = %{

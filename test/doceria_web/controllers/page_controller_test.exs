@@ -7,11 +7,13 @@ defmodule DoceriaWeb.PageControllerTest do
     html = conn |> get(~p"/") |> html_response(200)
 
     assert html =~ ~s(lang="pt-BR")
-    assert html =~ "/images/marca/logo-horizontal.png"
+    assert html =~ "/images/marca/logo-principal.png"
     assert html =~ "Encomendas abertas"
     assert html =~ "Entrar"
     # rodapé com dados da loja
-    assert html =~ "https://wa.me/5561999990000"
+    assert html =~ "https://wa.me/5561996037363"
+    assert html =~ "sequilhosdamarilia@gmail.com"
+    assert html =~ "CNPJ 36.799.836/0001-45"
     assert html =~ "Pagamento: Pix, cartão de crédito ou cartão de débito."
   end
 
@@ -44,6 +46,10 @@ defmodule DoceriaWeb.PageControllerTest do
       assert html =~ "Queridinho"
       refute html =~ "Fora de linha"
 
+      # cada sabor com o seu personagem
+      assert html =~ "/images/marca/personagens/rolinho.svg"
+      assert html =~ "/images/marca/personagens/goiabinha.svg"
+
       {tradicional, _} = :binary.match(html, "produto-tradicional")
       {goiabinha, _} = :binary.match(html, "produto-goiabinha")
       assert tradicional < goiabinha
@@ -55,7 +61,7 @@ defmodule DoceriaWeb.PageControllerTest do
       html = conn |> get(~p"/") |> html_response(200)
 
       assert html =~ "Essa fornada acabou"
-      assert html =~ "Próxima fornada: sexta"
+      assert html =~ "Próxima fornada: segunda"
       assert html =~ "Avise-me"
     end
 

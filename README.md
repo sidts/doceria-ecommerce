@@ -107,7 +107,7 @@ Contextos previstos: `Orders` (carrinho e pedidos, #15).
 - URLs de produtos e categorias usam **slug**, gerado automaticamente a partir do nome.
 - Dados de contato da loja ficam em `config :doceria, :store` (`config/config.exs`).
 - **Usuário logado**: use `@current_scope.user` (nunca `@current_user`) e passe `current_scope={@current_scope}` para o `<Layouts.app>`. Páginas que exigem login entram no `live_session :require_authenticated_user` do router; páginas abertas, no `live_session :current_user`.
-- **Visual**: siga o design system Sequilhos da Marília. Cores só pelos tokens com os nomes do manual (`bg-kraft`, `text-forno-suave`, `bg-goiabada`...), nunca hex soltos, porque eles trocam juntos no tema escuro. Tipografia: `titulo-xl` a `titulo-s` (Fraunces), `corpo-l`, `preco`, `legenda`, `rotulo` e `recado` (Caveat). Caixa alta só no `rotulo`.
+- **Visual**: siga o design system Sequilhos da Marília. Cores só pelos tokens com os nomes do manual (`bg-nuvem`, `text-tinta-suave`, `bg-roxo`, `bg-azul-ceu`, `bg-lilas-clarinho`...), nunca hex soltos, porque eles trocam juntos no tema escuro. `roxo` é a cor de ação (botão principal); `manteiga` e `manteiga-borda` são só para desenhar biscoito. Cada sabor aparece com o seu personagem (`priv/static/images/marca/personagens`). Tipografia: `titulo-xl` a `titulo-s` (Fraunces), `corpo-l`, `preco`, `legenda`, `rotulo` e `recado` (Caveat). Caixa alta só no `rotulo`.
 
 ## Contribuindo
 
