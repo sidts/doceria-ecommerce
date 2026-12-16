@@ -4,7 +4,7 @@ defmodule Doceria.CatalogTest do
   import Doceria.CatalogFixtures
 
   alias Doceria.Catalog
-  alias Doceria.Catalog.{Category, Product, Slug}
+  alias Doceria.Catalog.{Category, Product, ProductVariant, Slug}
 
   describe "slug" do
     test "remove acentos e caracteres especiais" do
@@ -24,11 +24,18 @@ defmodule Doceria.CatalogTest do
   end
 
   describe "produtos" do
-    test "exige preço positivo e estoque não negativo" do
-      changeset = Product.changeset(%Product{}, %{name: "X", price_cents: 0, stock: -1})
+    test "exige categoria e pelo menos um tamanho" do
+      changeset = Product.changeset(%Product{}, %{name: "X"})
 
-      assert %{price_cents: [_], stock: [_], category_id: ["can't be blank"]} =
+      assert %{category_id: ["can't be blank"], variants: ["cadastre pelo menos um tamanho"]} =
                errors_on(changeset)
+    end
+
+    test "create_product/1 cria o sabor com os tamanhos, na ordem do cardápio" do
+      product = product_fixture(%{name: "Tradicional", variants: Enum.reverse(three_sizes())})
+
+      assert Enum.map(product.variants, & &1.weight_grams) == [60, 200, 350]
+      assert product.category
     end
 
     test "list_active_products/0 ignora produtos inativos" do
@@ -64,9 +71,83 @@ defmodule Doceria.CatalogTest do
       end
     end
 
-    test "in_stock?/1" do
-      assert Product.in_stock?(%Product{stock: 1})
-      refute Product.in_stock?(%Product{stock: 0})
+    test "in_stock?/1 olha o estoque dos tamanhos ativos" do
+      assert Product.in_stock?(product_fixture(%{variants: three_sizes({0, 0, 1})}))
+      refute Product.in_stock?(product_fixture(%{variants: three_sizes({0, 0, 0})}))
+
+      refute Product.in_stock?(
+               product_fixture(%{variants: [variant_attrs(%{stock: 5, active: false})]})
+             )
+    end
+  end
+
+  describe "tamanhos do pote" do
+    test "validam peso, preço e estoque" do
+      changeset =
+        ProductVariant.changeset(%ProductVariant{}, %{
+          name: "Médio",
+          weight_grams: 0,
+          price_cents: 0,
+          stock: -1
+        })
+
+      assert %{weight_grams: [_], price_cents: [_], stock: [_]} = errors_on(changeset)
+    end
+
+    test "não repetem o peso no mesmo sabor" do
+      assert {:error, changeset} =
+               Catalog.create_product(%{
+                 name: "Repetido",
+                 category_id: category_fixture().id,
+                 variants: [variant_attrs(), variant_attrs(%{name: "Outro"})]
+               })
+
+      assert %{variants: [_, %{weight_grams: ["já existe um tamanho com esse peso"]}]} =
+               errors_on(changeset)
+    end
+
+    test "weight_label/1 escreve o peso com espaço" do
+      assert ProductVariant.weight_label(%ProductVariant{weight_grams: 200}) == "200 g"
+    end
+
+    test "default_variant/1 marca o pote do meio" do
+      product = product_fixture(%{variants: three_sizes()})
+      assert Product.default_variant(product).weight_grams == 200
+    end
+
+    test "default_variant/1 pula para o primeiro com estoque se o médio acabou" do
+      product = product_fixture(%{variants: three_sizes({0, 0, 4})})
+      assert Product.default_variant(product).weight_grams == 350
+    end
+
+    test "default_variant/1 fica no médio quando tudo acabou" do
+      product = product_fixture(%{variants: three_sizes({0, 0, 0})})
+      assert Product.default_variant(product).weight_grams == 200
+    end
+
+    test "default_variant/1 ignora tamanhos inativos" do
+      [p, m, g] = three_sizes()
+      product = product_fixture(%{variants: [p, Map.put(m, :active, false), g]})
+      assert Product.default_variant(product).weight_grams == 60
+    end
+
+    test "selected_variant/2 aceita só tamanho ativo, com estoque e do próprio sabor" do
+      product = product_fixture(%{variants: three_sizes({5, 5, 0})})
+      [pequeno, _medio, grande] = product.variants
+      outro = product_fixture()
+
+      assert Product.selected_variant(product, pequeno.id).id == pequeno.id
+      assert Product.selected_variant(product, "#{pequeno.id}").id == pequeno.id
+      # esgotado, de outro sabor ou inválido: volta ao padrão (médio)
+      assert Product.selected_variant(product, grande.id).weight_grams == 200
+      assert Product.selected_variant(product, hd(outro.variants).id).weight_grams == 200
+      assert Product.selected_variant(product, "abc").weight_grams == 200
+    end
+
+    test "get_active_product/1 traz o sabor com os tamanhos" do
+      product = product_fixture(%{variants: three_sizes()})
+      assert %Product{variants: [_, _, _]} = Catalog.get_active_product(product.id)
+      refute Catalog.get_active_product(-1)
     end
   end
 end

@@ -130,7 +130,7 @@ defmodule DoceriaWeb.CoreComponents do
     assigns =
       assign_new(assigns, :class, fn ->
         [
-          "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border-2",
+          "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full border-2",
           "font-extrabold leading-6 no-underline transition-colors",
           "disabled:cursor-not-allowed disabled:opacity-45",
           Map.fetch!(variants, assigns.variant),

@@ -111,7 +111,7 @@ O código de negócio fica em [contextos do Phoenix](https://hexdocs.pm/phoenix/
 | Contexto | Responsabilidade | Tabelas |
 |---|---|---|
 | `Doceria.Accounts` | usuários, papéis (`customer` / `admin`), cadastro, login, confirmação de e-mail e recuperação de senha | `users`, `users_tokens` |
-| `Doceria.Catalog` | categorias, produtos, estoque e destaques | `categories`, `products` |
+| `Doceria.Catalog` | categorias, sabores, tamanhos do pote (preço e estoque por tamanho) e destaques | `categories`, `products`, `product_variants` |
 | `Doceria.Payments` | cartões salvos (só o token do gateway) | `payment_methods` |
 
 Contextos previstos: `Orders` (carrinho e pedidos, #15).
@@ -119,6 +119,7 @@ Contextos previstos: `Orders` (carrinho e pedidos, #15).
 ### Convenções
 
 - Valores em dinheiro são guardados **em centavos** (`price_cents`) e formatados com `<.price cents={...} />`.
+- **Preço e estoque ficam no tamanho do pote** (`ProductVariant`), não no sabor: cada sabor tem os seus tamanhos (o peso muda por sabor). O cartão usa `Product.default_variant/1` (o pote do meio) e `Product.selected_variant/2`; peso sempre com `ProductVariant.weight_label/1` (`"200 g"`).
 - URLs de produtos e categorias usam **slug**, gerado automaticamente a partir do nome.
 - Dados de contato da loja ficam em `config :doceria, :store` (`config/config.exs`).
 - **Usuário logado**: use `@current_scope.user` (nunca `@current_user`) e passe `current_scope={@current_scope}` para o `<Layouts.app>`. Páginas que exigem login entram no `live_session :require_authenticated_user` do router; páginas abertas, no `live_session :current_user`. Páginas do painel ficam em `DoceriaWeb.Admin`, no `live_session :require_admin` do scope `/admin`, e usam `<Layouts.admin active={:secao}>`; ao criar uma seção, troque o `nil` dela em `admin_sections/0` (`layouts.ex`) pelo caminho.

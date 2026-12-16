@@ -4,7 +4,9 @@
 #
 # Pode ser rodado mais de uma vez: registros com o mesmo slug não são duplicados.
 
-alias Doceria.Catalog.{Category, Product, Slug}
+import Ecto.Query
+
+alias Doceria.Catalog.{Category, Product, ProductVariant, Slug}
 alias Doceria.Repo
 
 upsert_category = fn name ->
@@ -14,45 +16,89 @@ upsert_category = fn name ->
     %Category{} |> Category.changeset(%{name: name}) |> Repo.insert!()
 end
 
+# Cria o sabor com os tamanhos. Se o sabor já existe, só acrescenta os
+# tamanhos que faltam (pelo peso) e atualiza o preço dos que já existem.
 upsert_product = fn category, attrs ->
   slug = Slug.slugify(attrs.name)
 
-  Repo.get_by(Product, slug: slug) ||
-    %Product{}
-    |> Product.changeset(Map.put(attrs, :category_id, category.id))
-    |> Repo.insert!()
+  case Repo.get_by(Product, slug: slug) do
+    nil ->
+      %Product{}
+      |> Product.changeset(Map.put(attrs, :category_id, category.id))
+      |> Repo.insert!()
+
+    product ->
+      for variant <- attrs.variants do
+        existing =
+          Repo.one(
+            from v in ProductVariant,
+              where: v.product_id == ^product.id and v.weight_grams == ^variant.weight_grams
+          )
+
+        case existing do
+          nil ->
+            %ProductVariant{product_id: product.id}
+            |> ProductVariant.changeset(variant)
+            |> Repo.insert!()
+
+          existing ->
+            existing
+            |> ProductVariant.changeset(Map.take(variant, [:name, :price_cents, :position]))
+            |> Repo.update!()
+        end
+      end
+
+      # Tamanho de 200 g criado pela migration nos sabores recheados (que
+      # têm 220 g): sai do cardápio, mas fica no banco.
+      Repo.update_all(
+        from(v in ProductVariant,
+          where:
+            v.product_id == ^product.id and
+              v.weight_grams not in ^Enum.map(attrs.variants, & &1.weight_grams)
+        ),
+        set: [active: false]
+      )
+
+      product
+  end
 end
 
 # Sabores do cardápio, na ordem em que aparecem no site (Tradicional,
-# Goiabinha, depois os novos). Preço do pote médio, até os tamanhos do pote
-# (#31) entrarem. Tabela de preços da Marília (dez/2026):
-#
-#   Sabor                       Pequeno         Médio            Grande
-#   Tradicional                 60 g  R$ 5,40   200 g  R$ 18,00   350 g  R$ 31,50
-#   Goiabinha                   80 g  R$ 9,10   220 g  R$ 22,60   370 g  R$ 37,55
-#   Chocolate Branco com Avelã  80 g  R$ 10,00  220 g  R$ 25,10   370 g  R$ 41,80
-#
-# O estoque é de exemplo.
+# Goiabinha, depois os novos), com os tamanhos e preços da Marília
+# (dez/2026). O estoque é de exemplo.
+size = fn name, position, grams, cents, stock ->
+  %{name: name, position: position, weight_grams: grams, price_cents: cents, stock: stock}
+end
+
 catalog = %{
   "Sequilhos" => [
     %{
       name: "Tradicional",
       description: "O sequilho de polvilho que começou tudo. Derrete na boca.",
-      price_cents: 1800,
-      stock: 30,
-      featured: true
+      featured: true,
+      variants: [
+        size.("Pequeno", 1, 60, 540, 20),
+        size.("Médio", 2, 200, 1800, 30),
+        size.("Grande", 3, 350, 3150, 10)
+      ]
     },
     %{
       name: "Goiabinha",
       description: "Sequilho recheado com goiabada. Volta na próxima fornada.",
-      price_cents: 2260,
-      stock: 0
+      variants: [
+        size.("Pequeno", 1, 80, 910, 0),
+        size.("Médio", 2, 220, 2260, 0),
+        size.("Grande", 3, 370, 3755, 0)
+      ]
     },
     %{
       name: "Chocolate Branco com Avelã",
       description: "Polvilho, chocolate branco e pedacinhos de avelã tostada.",
-      price_cents: 2510,
-      stock: 20
+      variants: [
+        size.("Pequeno", 1, 80, 1000, 15),
+        size.("Médio", 2, 220, 2510, 20),
+        size.("Grande", 3, 370, 4180, 0)
+      ]
     }
   ]
 }
@@ -63,7 +109,7 @@ for {category_name, products} <- catalog do
 end
 
 IO.puts(
-  "Seeds: #{Repo.aggregate(Category, :count)} categorias, #{Repo.aggregate(Product, :count)} produtos."
+  "Seeds: #{Repo.aggregate(Category, :count)} categorias, #{Repo.aggregate(Product, :count)} produtos, #{Repo.aggregate(ProductVariant, :count)} tamanhos."
 )
 
 # Administrador de exemplo, só em desenvolvimento. Em produção, crie o
