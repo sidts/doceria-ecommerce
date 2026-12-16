@@ -23,13 +23,13 @@ defmodule DoceriaWeb.Admin.DashboardLive do
           <Layouts.status_etiqueta />
         </.resumo>
         <.resumo id="resumo-fornada" titulo="Próxima fornada" icon="hero-calendar-days">
-          <span class="titulo-s capitalize">{StoreInfo.get(:next_batch)}</span>
+          <span class="font-titulo titulo-s capitalize">{StoreInfo.get(:next_batch)}</span>
         </.resumo>
         <.resumo id="resumo-sabores" titulo="Sabores no cardápio" icon="hero-cake">
-          <span class="titulo-m">{@sabores}</span>
+          <span class="font-titulo titulo-m">{@sabores}</span>
         </.resumo>
         <.resumo id="resumo-esgotados" titulo="Esgotados" icon="hero-archive-box-x-mark">
-          <span class={["titulo-m", @esgotados > 0 && "text-roxo"]}>{@esgotados}</span>
+          <span class={["font-titulo titulo-m", @esgotados > 0 && "text-roxo"]}>{@esgotados}</span>
         </.resumo>
       </section>
 
