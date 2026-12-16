@@ -58,6 +58,77 @@ defmodule Doceria.Catalog do
     Repo.one!(from p in active_products(), where: p.slug == ^slug, preload: ^product_preloads())
   end
 
+  @catalog_page_size 12
+
+  @doc """
+  Página do catálogo: sabores ativos, na ordem do cardápio, com filtros.
+
+  Opções (todas opcionais):
+
+    * `:categoria` - slug da categoria;
+    * `:busca` - parte do nome, sem diferenciar maiúsculas nem acentos;
+    * `:pagina` - número da página, a partir de 1;
+    * `:por_pagina` - itens por página (padrão #{@catalog_page_size}).
+
+  Retorna `%{entries: [...], page: 1, total_pages: 1, total: 0}`. Uma página
+  além da última vira a última.
+  """
+  def list_catalog(opts \\ []) do
+    per_page = Keyword.get(opts, :por_pagina, @catalog_page_size)
+
+    query =
+      active_products()
+      |> filter_category(Keyword.get(opts, :categoria))
+      |> filter_search(Keyword.get(opts, :busca))
+
+    total = Repo.aggregate(query, :count)
+    total_pages = max(ceil(total / per_page), 1)
+    page = opts |> Keyword.get(:pagina, 1) |> max(1) |> min(total_pages)
+
+    entries =
+      Repo.all(
+        from p in query,
+          order_by: [asc: p.inserted_at, asc: p.id],
+          limit: ^per_page,
+          offset: ^((page - 1) * per_page),
+          preload: ^product_preloads()
+      )
+
+    %{entries: entries, page: page, total_pages: total_pages, total: total}
+  end
+
+  defp filter_category(query, slug) when is_binary(slug) and slug != "" do
+    from p in query, join: c in assoc(p, :category), where: c.slug == ^slug
+  end
+
+  defp filter_category(query, _slug), do: query
+
+  defp filter_search(query, term) when is_binary(term) do
+    case String.trim(term) do
+      "" ->
+        query
+
+      term ->
+        pattern = "%" <> escape_like(term) <> "%"
+        from p in query, where: fragment("unaccent(?) ILIKE unaccent(?)", p.name, ^pattern)
+    end
+  end
+
+  defp filter_search(query, _term), do: query
+
+  defp escape_like(term), do: String.replace(term, ~r/([\\%_])/, "\\\\\\1")
+
+  @doc "Categorias que têm algum sabor ativo, por nome (para o filtro do catálogo)."
+  def list_categories_with_products do
+    Repo.all(
+      from c in Category,
+        join: p in assoc(c, :products),
+        where: p.active,
+        distinct: true,
+        order_by: c.name
+    )
+  end
+
   @doc "Sabor ativo pelo id, com categoria e tamanhos. `nil` se não existir."
   def get_active_product(id) do
     Repo.one(from p in active_products(), where: p.id == ^id, preload: ^product_preloads())
